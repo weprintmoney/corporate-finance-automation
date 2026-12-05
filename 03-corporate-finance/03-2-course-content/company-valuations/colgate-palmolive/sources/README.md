@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Source Manifest"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-12-05
 ---
 
 # Colgate-Palmolive (CL) — Compiled Sources
@@ -68,6 +68,7 @@ Capital IQ standardizes some lines. Its FY2025 EBIT of $4,238M leaves out restru
 |---|---|
 | `market-rates-2026-11-19.json`, `ratings-spreads-2026-01-01.json`, `industry-betas-2026-01-05.json`, `country-risk-2026-07-01.json` | Damodaran and FRED snapshots written by `scripts/refresh-market-data.py` on 2026-11-21, named by their own dates |
 | `country-risk-regions-2026-01-01.md` | Regional country risk premiums and US industry averages read from the professor's valuation workbook |
+| `inflation-expectations-2026-11-19.md` | US expected inflation: FRED 10-year breakeven, 5-year forward and TIPS yields around the analysis date, and the Philadelphia Fed's Q4 2026 professional forecasts, with the real growth each nominal growth input implies. Fetched 2026-12-05 |
 | `cl-vs-sp500-monthly-2020-12-to-2026-11.tsv` | Month-end close and dividend-adjusted close for CL, S&P 500 and S&P 500 total return, from Yahoo Finance's chart endpoint. The November 2026 row is the 2026-11-20 close, not a month-end |
 
 ## Still to get

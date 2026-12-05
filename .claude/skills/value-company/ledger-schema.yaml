@@ -55,6 +55,7 @@ market:
   ratings_table:       {type: string, required_for: [all], used_by: [12, 18], description: "Path, relative to inputs.yaml, of the ratings-spreads.json snapshot this valuation uses (sources/market-data/ratings-spreads-<as_of>.json); as_of is the table's own date"}
   tax_rate_marginal:   {type: rate, required_for: [all], used_by: [9, 12, 13, 17, 18, 21], description: "Statutory marginal rate in the home country"}
   tax_rate_effective:  {type: rate, required_for: [], used_by: [30], description: "Base-year effective rate, if used for base-year cash flow"}
+  expected_inflation:  {type: rate, required_for: [], used_by: [15, 32], description: "Long-run expected inflation in meta.currency (10-year breakeven or a survey forecast) on the analysis date; nominal growth less this is real growth"}
   terminal_growth:     {type: rate, required_for: [all], used_by: [15, 19, 32, 34], description: "Perpetual growth rate; must not exceed risk_free_rate"}
 
 country:
