@@ -9,6 +9,7 @@ Fixed reference material from the NYU Stern Certificate in Corporate Finance (Pr
 | [course-schedule.md](course-schedule.md) | Meetup dates + fixed-date deliverables (quizzes, final exam, final project) |
 | [syllabus.md](syllabus.md) | Full syllabus — instructor, primers, learning outcomes, grading, policies, resources |
 | [frequently-asked-questions.md](frequently-asked-questions.md) | Course-site FAQ — meetups, quizzes, CapIQ, certificates, support |
+| [announcements.md](announcements.md) | Brightspace announcements, word for word, newest first (2026-08-21 to 2026-11-20, all 12): welcome, quiz previews, Capital IQ, dividend policy, final exam preview; the project letter is in `final-project/professor-checklist.md` |
 | [final-project/instructions.md](final-project/instructions.md) | Final project instructions, word for word from Brightspace: about 7–9 pages, one submission, due 2026-12-11 11:59 PM ET |
 | [final-project/professor-checklist.md](final-project/professor-checklist.md) | Professor's letter with a section-by-section to-do list for the project, word for word; stresses logic over mechanics and the 7–9 page limit |
 | [final-project/report-format.md](final-project/report-format.md) | The five example reports side by side: page counts, shared structure, differences |
