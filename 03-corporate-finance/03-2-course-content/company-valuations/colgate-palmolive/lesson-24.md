@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Lesson 24: Trends and Measures"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Colgate-Palmolive (CL) — Lesson 24: Trends and Measures
@@ -41,8 +41,8 @@ Lesson 24 has no lecture transcript in the repo, so there are no transcript-laye
   | Five years | 11,272 | 77.46% | | | | 136.9% |
 
   Payout ratio: 77.46% over the five years, between 61.92% and 94.73% in single years. The swings come from net income, not from the dividend. The two highest years, 2022 and 2025, are write-down years, and so is 2021. With the 2025 write-down's $794M after-tax cost added back to net income, the 2025 payout is 62.3%, in line with 2024. A fair description is that Colgate pays out a little over 60% of its earnings before write-downs as dividends.
-  Dividend yield: 2.10% to 2.61% at year-end prices. Today it is 2.11%: four payments of $0.52 make $2.08 a share on a price of $98.71. The yield fell from 2.61% at the end of 2025 because the share price rose from $79.02, not because anything changed in the dividend.
-  The fuller measure counts buybacks. Colgate returned 136.9% of its net income over the five years. On today's equity value the dividend is 2.32% and buybacks 1.54%, 3.87% together (`facts.dividends-2021-2025`). The 2.32% is above the 2.11% per-share yield because the cash flow statement's dividends paid include about $157M a year paid to the outside owners of partly owned subsidiaries (`facts.dividends-to-noncontrolling-interests`). Returning more than net income is possible without borrowing because Colgate's cash flow exceeds its net income: write-downs reduce earnings but not cash, and capital spending is below depreciation (lesson 14). Lesson 26 tests the cash return against free cash flow to equity, which is the right yardstick.
+  Dividend yield: 2.10% to 2.61% at year-end prices. Today it is 2.15%: the quarterly dividend has been $0.53 since the second quarter of 2026, and four payments of $0.53 make $2.12 a share on a price of $98.71 (`facts.dividend-rate-2026`). The yield fell from 2.61% at the end of 2025 because the share price rose from $79.02, far more than the dividend did.
+  The fuller measure counts buybacks. Colgate returned 136.9% of its net income over the five years. On today's equity value the dividend is 2.32% and buybacks 1.54%, 3.87% together (`facts.dividends-2021-2025`). The 2.32% is above the 2.15% per-share yield because the cash flow statement's dividends paid include about $157M a year paid to the outside owners of partly owned subsidiaries (`facts.dividends-to-noncontrolling-interests`). Returning more than net income is possible without borrowing because Colgate's cash flow exceeds its net income: write-downs reduce earnings but not cash, and capital spending is below depreciation (lesson 14). Lesson 26 tests the cash return against free cash flow to equity, which is the right yardstick.
 
 ## Notes
 

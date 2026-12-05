@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Module 1 cross-checks"
 status: draft
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Module 1 cross-checks
@@ -30,7 +30,7 @@ Sixty monthly returns, 2021-11 to 2026-10, dividend-adjusted Colgate close again
 | Colgate: standard deviation, annualized | 19.2% |
 | S&P 500: standard deviation, annualized | 15.4% |
 | Colgate's volatility as a multiple of the index's | 1.24 |
-| Bottom-up levered beta less regression beta | 0.42 |
+| Bottom-up levered beta less regression beta | 0.41 |
 | That gap in standard errors | 2.6 |
 | Beta, first 30 months (2021-11 to 2024-04) | 0.35 (standard error 0.16) |
 | Beta, last 30 months (2024-05 to 2026-10) | 0.25 (standard error 0.34) |
@@ -50,52 +50,54 @@ Jensen's alpha needs the short-term risk-free rate for each month of the window,
 
 ## 2. Cost of equity and cost of capital under the alternatives
 
-Base case from `model-output.md` section 1: levered beta 0.7321, equity risk premium 5.38%, cost of equity 8.76%, cost of capital 8.34%. Debt weight 9.34%, after-tax cost of debt 4.30%.
+Base case from `model-output.md` section 1: levered beta 0.7287, equity risk premium 5.10%, cost of equity 8.54%, cost of capital 8.16%. Debt weight 8.78%, after-tax cost of debt 4.30%.
 
 | Alternative | Beta | Equity risk premium | Cost of equity | Cost of capital |
 |---|---|---|---|---|
-| Base case | 0.73 | 5.38% | 8.76% | 8.34% |
-| Regression beta | 0.31 | 5.38% | 6.51% | 6.31% |
-| Regression beta plus two standard errors | 0.63 | 5.38% | 8.21% | 7.84% |
-| One beta for the whole company (Household Products) | 0.80 | 5.38% | 9.12% | 8.67% |
-| Synthetic AAA cost of debt | 0.73 | 5.38% | 8.76% | 8.32% |
-| No country risk: mature-market premium only | 0.73 | 3.61% | 7.46% | 7.17% |
-| Historical premium 1928-2022, arithmetic, plus country risk | 0.73 | 8.41% | 10.98% | 10.35% |
-| Historical premium 1928-2022, geometric, plus country risk | 0.73 | 6.83% | 9.82% | 9.31% |
-| Mature premium 0.25 points higher | 0.73 | 5.63% | 8.94% | 8.51% |
-| Mature premium scaled up for the November fall in the index | 0.73 | 5.73% | 9.01% | 8.57% |
+| Base case | 0.73 | 5.10% | 8.54% | 8.16% |
+| Regression beta | 0.31 | 5.10% | 6.42% | 6.24% |
+| Regression beta plus two standard errors | 0.63 | 5.10% | 8.03% | 7.71% |
+| One beta for the whole company (Household Products) | 0.79 | 5.10% | 8.87% | 8.47% |
+| Synthetic AAA cost of debt | 0.73 | 5.10% | 8.54% | 8.14% |
+| No country risk: mature-market premium only | 0.73 | 3.39% | 7.29% | 7.03% |
+| Historical premium 1928-2022, arithmetic, plus country risk | 0.73 | 8.35% | 10.90% | 10.32% |
+| Historical premium 1928-2022, geometric, plus country risk | 0.73 | 6.77% | 9.75% | 9.27% |
+| Mature premium 0.25 points higher | 0.73 | 5.35% | 8.72% | 8.33% |
+| Implied premium on the S&P 500 scaled up for the November fall in the index | 0.73 | 5.45% | 8.79% | 8.40% |
 
-Weighted country risk premium (weighted premium less mature premium): 1.77%. Historical premiums are stocks over Treasury bonds from the course's lesson 6 spreadsheet (arithmetic 6.64%, standard error 2.15%; geometric 5.06%).
+Weighted country risk premium (weighted premium less mature premium): 1.71%. Historical premiums are stocks over Treasury bonds from the course's lesson 6 spreadsheet (arithmetic 6.64%, standard error 2.15%; geometric 5.06%).
 
-The November adjustment is a rough bound, not a recomputed implied premium. It assumes expected cash flows did not change and long-run growth equals the risk-free rate, so the premium moves in inverse proportion to the index: 3.61% ÷ (1 − 8.8%) = 3.96%, 0.35 points higher. The 10-year Treasury rate also moved, from 4.94% at the start of November to 5.04%, 0.10 points.
+The November adjustment is a rough bound, not a recomputed implied premium. It assumes expected cash flows did not change and long-run growth equals the risk-free rate, so the implied premium on the S&P 500 (the United States premium, 3.61%; the mature premium is that less 0.22%) moves in inverse proportion to the index: 3.61% ÷ (1 − 8.8%) = 3.96%, 0.35 points higher. The 10-year Treasury rate also moved, from 4.94% at the start of November to 5.04%, 0.10 points.
 
 Total beta, for an owner who holds only this stock (illustration; the ledger omits `beta.total_beta`):
 
 | Item | Value |
 |---|---|
 | Total beta: regression beta ÷ correlation = relative volatility | 1.24 |
-| Cost of equity at total beta | 11.50% |
-| Share of the levered beta that comes from debt | 7.2% (0.0525 of 0.7321) |
+| Cost of equity at total beta | 11.15% |
+| Share of the levered beta that comes from debt | 6.7% (0.0491 of 0.7287) |
 
 ## 3. Country risk premium: method and weights
 
 | Item | Value |
 |---|---|
 | Ratio of country risk premium to default spread in Damodaran's July 2026 table (Brazil; Mexico gives 1.55) | 1.55 |
-| Emerging-market premium, scaled (ledger) | 3.44% |
-| Emerging-market premium, raw default spread | 2.21% |
-| Other developed markets premium, scaled (ledger) | 1.04% |
-| Other developed markets premium, raw default spread | 0.67% |
-| Weighted equity risk premium, scaled (ledger) | 5.38% |
-| Weighted equity risk premium, raw default spreads | 4.75% |
-| Cost of equity with raw default spreads | 8.30% |
-| Emerging markets' contribution to the weighted premium (45% x 3.44%) | 1.55% |
-| Other developed markets' contribution (21.67% x 1.04%) | 0.23% |
-| Weighted premium if emerging markets were 40% of sales, the 5 points moved to the United States | 5.21% |
-| Weighted premium if emerging markets were 50% of sales, the 5 points taken from the United States | 5.55% |
-| United States country risk premium in Damodaran's tables (rated Aa1) | 0.22% |
-| Weighted premium if the United States slice also carried that 0.22% | 5.45% |
-| Weighted premium if 3.61% is read as the United States premium and the mature premium is 3.39% | 5.23% |
+| Emerging-market premium, scaled (ledger) | 3.20% |
+| Emerging-market premium, raw default spread | 2.06% |
+| Other developed markets premium, scaled (ledger) | 0.93% |
+| Other developed markets premium, raw default spread | 0.60% |
+| Weighted equity risk premium, scaled (ledger) | 5.10% |
+| Weighted equity risk premium, raw default spreads | 4.52% |
+| Cost of equity with raw default spreads | 8.11% |
+| United States' contribution to the weighted premium (33.33% x 0.22%) | 0.07% |
+| Emerging markets' contribution to the weighted premium (45% x 3.20%) | 1.44% |
+| Other developed markets' contribution (21.67% x 0.93%) | 0.20% |
+| Weighted premium if emerging markets were 40% of sales, the 5 points moved to the United States | 4.95% |
+| Weighted premium if emerging markets were 50% of sales, the 5 points taken from the United States | 5.25% |
+| United States country risk premium in Damodaran's July 2026 table (rated Aa1) | 0.22% |
+| Weighted premium, ledger: 3.61% is the United States premium and the mature premium is 3.39% | 5.10% |
+| Weighted premium if 3.61% were the mature premium and the United States slice were priced at it with nothing added | 5.25% |
+| Weighted premium if 3.61% were the mature premium and the United States slice carried its 0.22% on top | 5.32% |
 | United States net sales 2025 (3,596 Oral, Personal and Home Care + 3,062 Pet Nutrition) | 6,658 |
 | United States share of net sales, computed | 32.67% |
 | Hill's: United States share of its own sales (3,062 ÷ 4,613) | 66.4% |
@@ -107,9 +109,9 @@ Each segment's industry beta relevered at the company's debt-to-equity ratio and
 
 | Business | Unlevered beta | Levered beta | Cost of equity | Cost of capital |
 |---|---|---|---|---|
-| Oral, Personal and Home Care | 0.7411 | 0.7984 | 9.12% | 8.67% |
-| Hill's Pet Nutrition | 0.4694 | 0.5057 | 7.54% | 7.24% |
-| Company | 0.6796 | 0.7321 | 8.76% | 8.34% |
+| Oral, Personal and Home Care | 0.7411 | 0.7946 | 8.87% | 8.47% |
+| Hill's Pet Nutrition | 0.4694 | 0.5033 | 7.39% | 7.12% |
+| Company | 0.6796 | 0.7287 | 8.54% | 8.16% |
 
 Segment operating profit 2025: Oral, Personal and Home Care 3,959 (25.1% of its sales), Hill's 1,064 (23.1%). Weighting by operating profit, Hill's is 21.18% and the unlevered beta is 0.6835 against 0.6796 on sales weights.
 
@@ -117,16 +119,16 @@ Segment operating profit 2025: Oral, Personal and Home Care 3,959 (25.1% of its 
 
 | Item | Value |
 |---|---|
-| Carrying value of debt less fair value (7,988 − 7,518) | 470 |
-| Fair value below carrying value | 5.9% |
-| Debt at carrying value plus leases (7,988 + 566) | 8,554 |
-| Purchase obligations (637) as a share of total debt (8,084) | 7.9% |
-| Total debt if purchase obligations were counted | 8,721 |
+| Carrying value of debt less fair value (7,716 − 6,988) | 728 |
+| Fair value below carrying value | 9.4% |
+| Debt at carrying value plus leases (7,716 + 566) | 8,282 |
+| Purchase obligations (637) as a share of total debt (7,554) | 8.4% |
+| Total debt if purchase obligations were counted | 8,191 |
 | Pension and retiree benefit plans, net underfunding (441 + 179 + 663) | 1,283 |
 | Pre-tax cost of debt: actual rating less synthetic rating | 0.30 points |
-| Interest on total debt at today's 5.74% | 464 |
-| Operating income ÷ that interest | 9.11x |
-| Debt (8,084) ÷ EBITDA (4,855) | 1.67x |
+| Interest on total debt at today's 5.74% | 434 |
+| Operating income ÷ that interest | 9.74x |
+| Debt (7,554) ÷ EBITDA (4,855) | 1.56x |
 | Operating income as reported ÷ interest (3,306 ÷ 267) | 12.38x |
 
 ## 6. Growth, margins and uses of cash

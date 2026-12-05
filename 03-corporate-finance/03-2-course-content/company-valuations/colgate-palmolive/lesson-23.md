@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Lesson 23: The Right Financing"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Colgate-Palmolive (CL) — Lesson 23: The Right Financing
@@ -36,10 +36,10 @@ A caution on the evidence before the answers. This lesson's numbers come from `p
     - Sources needed: The notes outstanding by maturity, currency and rate type; hedges that change their effective currency.
     - Where to find: ledger `facts.debt-profile-detail`, `facts.euro-debt-share`, `facts.debt-maturity-schedule`, `facts.debt-detail-2025`, `facts.currency-and-hedging-2025`, `debt.rate_type`, `debt.currency`, `facts.cost-of-capital-grid`.
     - Answer: Rate type matches. Maturity is close enough. Currency is the mismatch, and the fix is in how new debt is issued.
-        - Rate type: 90.5% fixed, 9.5% floating (`facts.debt-profile-detail`). That is what the analysis asks for.
+        - Rate type: the rated notes are 90.5% fixed and 9.5% floating (`facts.debt-profile-detail`). That is what the analysis asks for. The notes are not all of the debt. Colgate also had $1,037M of commercial paper outstanding on 2026-09-30, up from $147M at the end of 2025, after it repaid $500M and €500M of maturing notes with commercial paper in the first quarter of 2026; the average daily balance in the first nine months of 2026 was $1,405M (`facts.commercial-paper-2026`). Commercial paper is short-term, so the fixed-rate share of all debt is lower than the notes' 90.5%.
         - Maturity: the rated notes have a weighted average maturity of 9.6 years, twice the sector's 4.78-year duration. This overstates the gap. Maturity is when principal comes due; duration also counts the interest paid along the way and is shorter, and no duration for the notes is in our files. The schedule is well spread: 42.7% of long-term debt falls due from 2026 to 2030 and 57.3% later, out to 2078 (`facts.debt-profile-detail`). For assets as durable as these, somewhat long debt is the safe side to err on. No fix needed.
-        - Currency: 64.1% of rated notes are in dollars and 35.9% in euros. The United States is 32.67% of sales, the exact figure from note 14 (the risk premium in lesson 7 uses the 10-K's rounded one-third), and Europe 14.5%; emerging markets are about 45% and no note in the list is in an emerging-market currency. So the dollar's share of the debt is about twice its share of sales, the euro's more than twice, and nearly half the business has no matching debt. The picture improves once hedges are counted: Colgate designates $3,942M of foreign currency debt, 49.3% of its debt, as a hedge of its investments abroad, and holds $3,535M of currency contracts (`facts.currency-and-hedging-2025`). Which currencies those cover is not disclosed in our files, so we cannot say how much of the emerging-market gap they close.
-      The fix. Swapping or refinancing the existing notes is the wrong tool. They carry coupons averaging 2.9% and are worth 5.9% less than face (`facts.debt-cross-checks`); they are cheap funding that Colgate should let run. The lecture's second route fits better: change the mix through new issues. The recommended path in lesson 22 adds $9,226M of debt over five years, more than the $6,869M of rated notes outstanding. If that new debt is issued outside the dollar, in euros and in other currencies where Colgate has assets and deep enough bond markets, the currency mix corrects itself without touching the old notes. For emerging-market currencies where borrowing is expensive or the market is thin, the practical choice is the one Colgate already makes: short forward contracts and local borrowing by subsidiaries. A cost for either route cannot be computed from our files; it would need quotes for swap rates and new-issue spreads by currency.
+        - Currency: 64.1% of rated notes are in dollars and 35.9% in euros. The United States is 32.67% of sales, the exact figure from note 14 (the risk premium in lesson 7 uses the 10-K's rounded one-third), and Europe 14.5%; emerging markets are about 45% and no note in the list is in an emerging-market currency. So the dollar's share of the debt is about twice its share of sales, the euro's more than twice, and nearly half the business has no matching debt. The picture improves once hedges are counted: Colgate designated $4,042M of foreign currency debt, 52.4% of its debt at carrying value on 2026-09-30, as a hedge of its investments abroad (`facts.hedging-debt-2026`), and held $3,535M of currency contracts at the end of 2025 (`facts.currency-and-hedging-2025`). Which currencies those cover is not disclosed in our files, so we cannot say how much of the emerging-market gap they close.
+      The fix. Swapping or refinancing the existing notes is the wrong tool. Their coupons averaged 2.9% at the end of 2025 and they are worth 9.4% less than face (`facts.debt-cross-checks`); they are cheap funding that Colgate should let run. The lecture's second route fits better: change the mix through new issues. The recommended path in lesson 22 adds $9,650M of debt over five years, more than the $6,869M of rated notes outstanding. If that new debt is issued outside the dollar, in euros and in other currencies where Colgate has assets and deep enough bond markets, the currency mix corrects itself without touching the old notes. For emerging-market currencies where borrowing is expensive or the market is thin, the practical choice is the one Colgate already makes: short forward contracts and local borrowing by subsidiaries. A cost for either route cannot be computed from our files; it would need quotes for swap rates and new-issue spreads by currency.
 
 ## Cumulative Project — Questions for This Lesson
 
@@ -51,11 +51,11 @@ A caution on the evidence before the answers. This lesson's numbers come from `p
 
   | Feature | Actual |
   |---|---|
-  | Type | Senior notes and medium-term notes; no convertibles; commercial paper of $147M at year end |
-  | Rate | 90.5% fixed, 9.5% floating; average coupon 2.9% |
-  | Maturity | Weighted average 9.6 years; individual notes from 2026 to 2078 |
+  | Type | Senior notes and medium-term notes; no convertibles; commercial paper of $1,037M on 2026-09-30 ($147M at the end of 2025) |
+  | Rate | Rated notes 90.5% fixed, 9.5% floating; average coupon 2.9% at the end of 2025 |
+  | Maturity | Rated notes: weighted average 9.6 years; individual notes from 2026 to 2078 |
   | Currency | 64.1% dollars, 35.9% euros |
-  | Hedges | $3,942M of foreign currency debt designated against investments abroad |
+  | Hedges | $4,042M of foreign currency debt designated against investments abroad on 2026-09-30 |
 
 - **If there is a mismatch, what is the best way to fix it?**
   The only real mismatch is currency: too much of the debt is in dollars for a company that makes two-thirds of its sales elsewhere, and none of the notes is in an emerging-market currency. Fix it through new borrowing, not swaps: issue the debt needed to reach the 20% target in non-dollar currencies. Leave the existing notes alone. The maturity gap (9.6 years against a sector duration of 4.78) is smaller than it looks and is on the safe side.
@@ -64,6 +64,8 @@ A caution on the evidence before the answers. This lesson's numbers come from `p
 
 Colgate's debt is close to what its assets call for in type, rate and maturity, and off in currency. Confidence is moderate, and lower than for most lessons, for three stated reasons: the sector estimates are about thirty years old, the stand-in for pet food is a different industry, and Colgate's own regressions cannot tell any coefficient from zero. The conclusions rest on what the business is, which is well documented, and the regressions do not contradict them.
 
-Two gaps in the data, both stated above: the duration of the notes (we have maturity only), and the currencies behind the $3,942M of hedging debt. Either could shrink the mismatch we describe. Neither would reverse the advice on new debt.
+Two gaps in the data, both stated above: the duration of the notes (we have maturity only), and the currencies behind the $4,042M of hedging debt. Either could shrink the mismatch we describe. Neither would reverse the advice on new debt.
 
-This closes the financing module. Summary for the report: 9.34% debt today, 30% unconstrained optimum, 20% recommended, reached over five years through special dividends funded with new fixed-rate debt issued mostly outside the dollar.
+This closes the financing module. Summary for the report: 8.78% debt today, 30% unconstrained optimum, 20% recommended, reached over five years through special dividends funded with new fixed-rate debt issued mostly outside the dollar.
+
+2026-11-27: balance sheet moved to the 10-Q for the quarter to 2026-09-30, country risk to the July 2026 table, and the United States premium separated from the mature-market premium; numbers above updated.

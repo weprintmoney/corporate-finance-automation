@@ -3,10 +3,12 @@ title: "Colgate-Palmolive (CL) — inputs for the professor's spreadsheets"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Inputs for the professor's spreadsheets, analysis date 2026-11-20
+
+As entered in the workbooks on 2026-11-27.
 
 Amounts in $M. Each value comes from [../inputs.yaml](../inputs.yaml) unless noted. Percent cells in Google Sheets must be entered as `=0.0574`; typing `5.74%` leaves text and breaks the circular formulas.
 
@@ -20,13 +22,13 @@ Amounts in $M. Each value comes from [../inputs.yaml](../inputs.yaml) unless not
 | B15 | Marginal tax rate | leave (25%, the sheet's US lookup) | |
 | B16 / B17 | Current rating / pre-tax cost of debt | A1/A+ / 5.74% | S&P A+; 10-year Treasury 5.04% plus the 0.70% spread |
 | B19 / B20 | Shares / price | 794.9 / 98.71 | |
-| B21 | Beta | 0.7321 | Bottom-up levered beta; the sheet unlevers it to 0.6796 |
-| B22 | Cash and marketable securities | 1,395 | |
-| B23 | Book value of debt | 8,554 | Carrying value 7,988 plus operating leases 566 |
-| B24 / B25 / B26 | Market value of debt supplied? / value / estimate it? | Yes / 8,084 / No | Fair value 7,518 from the 10-K plus leases 566 |
+| B21 | Beta | 0.7287 | Bottom-up levered beta; the sheet unlevers it to 0.6796 |
+| B22 | Cash and marketable securities | 1,612 | Cash 1,527 plus marketable securities 85 at 2026-09-30 |
+| B23 | Book value of debt | 8,282 | Carrying value 7,716 from the 10-Q plus operating leases 566 |
+| B24 / B25 / B26 | Market value of debt supplied? / value / estimate it? | Yes / 7,554 / No | Fair value 6,988 from the 10-Q plus leases 566 |
 | B28 | Operating leases? | No | Leases are already inside B23 and B25 |
 | B30, B34, B42–B44 | Interest limits, bankruptcy cost, table, refinancing | defaults (No, No, 1, No, No) | |
-| B37 / B38 / B39 | Riskfree / risk premium / country default spread | 4.82% / 5.38% / 0.22% | B38 and B39 are formulas in the original; overwritten with the ledger's weighted premium and the US spread |
+| B37 / B38 / B39 | Riskfree / risk premium / country default spread | 4.82% / 5.10% / 0.22% | B38 and B39 are formulas in the original; overwritten with the ledger's weighted premium and the US spread |
 
 Workbook: `colgate-capstru-optimal-debt.xlsx`, calculated in Google Sheets with iterative calculation on (200 iterations, threshold 0.00001). Results in [results.md](results.md).
 
@@ -51,8 +53,8 @@ Sources: `../sources/filings/cl-multi-year-financials-fy2014-fy2025.tsv` (net in
 
 | Cell | Label | Value |
 |---|---|---|
-| E2 / E3 / E4 | Years / current debt ratio / change it? | 8 / 9.34% / No |
-| D37 | Beta | 0.7321 |
+| E2 / E3 / E4 | Years / current debt ratio / change it? | 8 / 8.78% / No |
+| D37 | Beta | 0.7287 |
 | D41:E48 | T-bill and market return | point at rows 99 down to 92 of the Historical sheet (2025 to 2018) |
 | E55 / E57 / E58 | Growth in revenue, capex, depreciation | 3.57% (consensus revenue, 2025 to 2028) |
 | E56 | Growth in net income | 5.45% (analysts' long-term EPS growth) |
@@ -86,8 +88,8 @@ Workbook: `colgate-fcffsimpleginzu-2026-11-20.xlsx`, iterative calculation on. R
 | B31 / B32 | Sales to capital | 2.2 | Colgate's own ratio (20,382 ÷ 9,169 = 2.22) and the US household products average (2.21). The sheet default is the global average, 1.79 |
 | B34 | Riskfree rate | 4.82% | |
 | B37–B41 | Options: number / strike / maturity / standard deviation | Yes / 12.619 / 79 / 4 / 19.08% | Maturity is an assumption; standard deviation from 60 monthly returns |
-| B45 / B46 | Override stable cost of capital | Yes / 8.43% | Riskfree 4.82% plus the 3.61% mature premium. The sheet's own default would use its January premium of 4.23% and give 9.05%, above today's 8.34% |
+| B45 / B46 | Override stable cost of capital | Yes / 8.21% | Riskfree 4.82% plus the 3.39% mature premium (the 3.61% implied premium on the S&P 500 is the United States premium; the mature premium is that less the 0.22% United States default spread). The sheet's own default would use its January premium of 4.23% and give 9.05%, above today's 8.16% |
 | B48 / B49 | Override stable return on capital | Yes / 20% | Judgment: under half of today's 42%. The default (return equals cost of capital) is quoted beside it |
 | B67 / B68 | Override growth in perpetuity | Yes / 3% | The default is the riskfree rate, 4.82%. Consensus revenue growth is 2.3% to 3.5%, and sales grew 3.3% a year from 2016 to 2025. With the stable return above the cost of capital, growth adds value, so the default would overstate it |
 | Other defaults | Failure, tax convergence, losses | No | |
-| Cost of capital worksheet B11 / B12 | Approach / cost of capital | I will input / 8.34% | From the ledger, so the three spreadsheets agree |
+| Cost of capital worksheet B11 / B12 | Approach / cost of capital | I will input / 8.16% | From the ledger, so the three spreadsheets agree |

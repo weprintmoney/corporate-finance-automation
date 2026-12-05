@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Lesson 04: Define and Measure Risk"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Colgate-Palmolive (CL) — Lesson 04: Define and Measure Risk
@@ -29,16 +29,18 @@ last_updated: 2026-11-21
     - Question for Colgate-Palmolive: Would a proxy-based cost of equity (using Colgate-Palmolive's size and price-to-book) give a materially different number than the CAPM estimate, and if so, which is more defensible for this company?
     - Sources needed: Market value and book value of equity; the CAPM cost of equity.
     - Where to find: ledger `company.equity_value`, `company.equity_book`, `modeling_choices.firm_size_table`; model-output.md §1 and §7.
-    - Answer: Not computed, and for Colgate it could not be done sensibly. A proxy model reads risk off size and the ratio of price to book value. The course's coefficients are not in the ledger, so any number would be invented. The inputs also break the method. Size points to low risk: equity is worth $78,466.6M (`company.equity_value`). Price to book is 1,453 times (model-output.md §7), because buybacks have reduced book equity to $54M (`company.equity_book`). A ratio like that carries no information about risk; it records an accounting history. The CAPM estimate of 8.76% (model-output.md §1) is the defensible one here, and its weak point is the beta that goes into it, which lessons 8 to 10 deal with.
+    - Answer: Not computed, and for Colgate it could not be done sensibly. A proxy model reads risk off size and the ratio of price to book value. The course's coefficients are not in the ledger, so any number would be invented. The inputs also break the method. Size points to low risk: equity is worth $78,466.6M (`company.equity_value`). Price to book is 1,453 times (model-output.md §7), because buybacks have reduced book equity to $54M (`company.equity_book`). A ratio like that carries no information about risk; it records an accounting history. The CAPM estimate of 8.54% (model-output.md §1) is the defensible one here, and its weak point is the beta that goes into it, which lessons 8 to 10 deal with.
 
 ## Module 1 Step — Questions for This Lesson
 
 - **Share classes and the marginal investor**
   - How many classes of shares exist and what are the voting rights of each? One class of common stock, one vote a share (`governance.share_classes`). Shares outstanding: 794.9M (`company.shares_basic`).
-  - Who are the largest shareholders? Vanguard 10.26%, BlackRock 8.18%, State Street 5.95% from the proxy (`governance.controlling_holders`). Capital IQ, as of 2026-09-30, shows BlackRock 8.80%, two Vanguard entities at 7.13% and 4.40%, State Street 5.86% and T. Rowe Price 3.38% (`facts.holders-capital-iq`). The two sources differ in date and in how they group funds.
+  - Who are the largest shareholders? BlackRock 8.80%, Vanguard Capital Management 7.13%, State Street 5.86% and Vanguard Portfolio Management 4.40%, from Capital IQ's holdings for 2026-09-30 (`governance.controlling_holders`). The two Vanguard managers together hold 11.53%. T. Rowe Price is next at 3.38% (`facts.holders-capital-iq`).
   - Is the marginal investor an individual or an institution? An institution. Institutions hold 87.19% of the shares and insiders 0.13% (`facts.institutional-ownership`).
   - Is that marginal investor diversified? Yes. The three largest are index-fund managers and no holder has a controlling stake (`governance.marginal_investor`).
 
 ## Notes
+
+2026-11-27: balance sheet moved to the 10-Q for the quarter to 2026-09-30, country risk to the July 2026 table, and the United States premium separated from the mature-market premium; numbers above updated.
 
 The marginal investor is a diversified institution, so only market risk is priced and beta is the right kind of measure. This is the firmest conclusion in Module 1: the ownership data is disclosed and points one way. What it leaves open is which beta. Colgate's own history says its market risk is very low (R-squared of 0.064); lessons 8 to 10 explain why the valuation does not take that at face value.

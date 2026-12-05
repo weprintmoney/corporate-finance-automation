@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Lesson 26: Assessments"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Colgate-Palmolive (CL) — Lesson 26: Assessments
@@ -37,7 +37,7 @@ Three sources appear in this lesson. The professor's `dividends.xlsx`, filled in
     - Question for Colgate-Palmolive: Where did the gap between Colgate-Palmolive's free cash flow to equity and the cash it returned show up: the cash balance, debt paydown, or acquisitions? Did any shareholder act as an activist to force the cash out?
     - Sources needed: Cash balances and debt over the period; acquisitions; ownership.
     - Where to find: ledger `facts.fcfe-by-year-2018-2025`, `facts.debt-ratio-history`, `facts.acquisitions-2018-2025`, `facts.holders-capital-iq`, `company.cash`.
-    - Answer: The quote describes the opposite of Colgate. Cash has not ballooned: cash and equivalents were $1,535M at the end of 2017, $888M at the end of 2020 and $1,288M at the end of 2025 (`facts.fcfe-by-year-2018-2025`). With marketable securities the 2025 figure is $1,395M, 1.61% of firm value (`facts.debt-trade-off-sizes`). There is no hoard for anyone to force out, and no activist has tried: the largest holder Capital IQ tags as an activist owns 0.05% (`facts.holders-capital-iq`).
+    - Answer: The quote describes the opposite of Colgate. Cash has not ballooned: cash and equivalents were $1,535M at the end of 2017, $888M at the end of 2020 and $1,288M at the end of 2025 (`facts.fcfe-by-year-2018-2025`). With marketable securities the figure at 2026-09-30 is $1,612M, 1.87% of firm value (`facts.debt-trade-off-sizes`). There is no hoard for anyone to force out, and no activist has tried: the largest holder Capital IQ tags as an activist owns 0.05% (`facts.holders-capital-iq`).
       Where the small remaining gap went:
         - Not into the cash balance in any lasting way. It fell $247M over eight years and rose $400M over the last five.
         - Not into debt paydown. Net debt issued was positive: $951M over eight years and $294M over the last five. The two years of heavy borrowing, 2019 ($1,433M) and 2022 ($1,647M), are the two years of large acquisitions ($1,711M and $809M, `facts.acquisitions-2018-2025`). Colgate borrowed to buy businesses, not to pay dividends.
@@ -56,14 +56,16 @@ Three sources appear in this lesson. The professor's `dividends.xlsx`, filled in
   Adding the $1,961M of option proceeds, which is cash that did arrive, the amount Colgate could have returned over five years is about $14,799M, against $15,436M actually returned.
 
 - **If there is a difference, where is it showing up (cash balances, debt ratios)?**
-  The difference is small once option proceeds are counted (4.1% of cash returned over five years, 7.1% over eight), and it does not show up as a trend in either place. The cash balance is about where it was. The debt ratio has moved between 10% and 12% for six years with no direction (`facts.debt-ratio-history`). What the pattern shows is a company that pays out its free cash flow as it arrives, borrows when it buys a business, and keeps neither a cash pile nor a rising debt load.
+  The difference is small once option proceeds are counted (4.1% of cash returned over five years, 7.1% over eight), and it does not show up as a trend in either place. The cash balance is about where it was. The debt ratio, with debt at carrying value, was between about 10% and 12% at each of the six year ends from 2020 to 2025, with no direction (`facts.debt-ratio-history`). What the pattern shows is a company that pays out its free cash flow as it arrives, borrows when it buys a business, and keeps neither a cash pile nor a rising debt load.
 
 ## Notes
 
-The headline, and the correction that produced it. `dividends.xlsx` taken alone shows cash returned of $24,211M against FCFE of $18,819M, 128.65%, and an excess in every year. That reading is incomplete, and it is not our finding. Option exercise proceeds of $3,662M explain two-thirds of the gap. Colgate returned roughly what it generated: within 7% over eight years and 4% over five.
+The headline, and the correction that produced it. `dividends.xlsx` taken alone shows cash returned of $24,211M against FCFE of $18,819M, 128.65%, and an excess in every year. That reading is incomplete, and it is not our finding. Option exercise proceeds of $3,662M explain two-thirds of the gap. Colgate returned roughly what it generated: net of option proceeds, 109.2% of FCFE over eight years and 105.0% over five (modules-2-4-cross-checks-output.md §10).
 
 Confidence: high on the amounts returned and on option proceeds, all disclosed. Moderate on FCFE itself, which depends on choices: whether acquisitions count as reinvestment (we follow the workbook and count them) and how working capital is measured. The conclusion does not depend on those choices: on every version, the net figure is between about 100% and 107% of FCFE.
 
-What this means for the plan in lesson 22. Colgate is not over-distributing today, so borrowing an extra $1,845M a year for special dividends would be new: for those five years it would return well over its FCFE, by design, until debt reaches 20%. That should be described to shareholders as a change in capital structure with an end date, not as a higher sustainable payout.
+What this means for the plan in lesson 22. Colgate is not over-distributing today, so borrowing an extra $1,930M a year for special dividends would be new: for those five years it would return well over its FCFE, by design, until debt reaches 20%. That should be described to shareholders as a change in capital structure with an end date, not as a higher sustainable payout.
+
+2026-11-27: balance sheet moved to the 10-Q for the quarter to 2026-09-30, country risk to the July 2026 table, and the United States premium separated from the mature-market premium; numbers above updated.
 
 Not read from the workbook: its 2018 to 2020 yearly performance rows and its forecast sheet (noted in `professor-spreadsheet/results.md`). The 2018 to 2020 FCFE figures in our table are computed from the input rows, not read from the sheet.

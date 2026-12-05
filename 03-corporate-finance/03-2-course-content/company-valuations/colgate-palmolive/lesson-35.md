@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Lesson 35: Relative Valuation"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Colgate-Palmolive (CL) — Lesson 35: Relative Valuation
@@ -65,8 +65,8 @@ Where the comparison companies come from. The ledger holds no agreed peer set (`
 
   | Multiple | Capital IQ, last twelve months | Ledger, 2025 |
   |---|---|---|
-  | EV ÷ revenue | 3.99 | 4.18 |
-  | EV ÷ EBITDA | 16.85 | 17.54 |
+  | EV ÷ revenue | 3.99 | 4.14 |
+  | EV ÷ EBITDA | 16.85 | 17.39 |
   | EV ÷ EBIT | 19.31 | |
   | Price ÷ earnings, as reported | 38.55 | 36.80 |
   | Price ÷ earnings, write-down added back | | 26.8 |
@@ -117,14 +117,16 @@ Where the comparison companies come from. The ledger holds no agreed peer set (`
 
 ## Notes
 
+2026-11-27: balance sheet moved to the 10-Q for the quarter to 2026-09-30, country risk to the July 2026 table, and the United States premium separated from the mature-market premium; numbers above updated.
+
 The one-line descriptions of what each comparison company sells are general knowledge, not drawn from files in `sources/`; the numbers are all from the Capital IQ page.
 
 Pricing and value disagree, and both answers stand.
 
 | | Per share |
 |---|---|
-| Intrinsic value, base case | $61.83 |
-| Intrinsic value, range of cases | $50.90 to $79.74 |
+| Intrinsic value, base case | $64.61 |
+| Intrinsic value, range of cases | $51.48 to $84.99 |
 | Pricing against the six household companies | $89.23; earnings multiples $72.67 to $93.75; margin regression $96.09 |
 | Market price | $98.71 |
 | Analysts' mean target | $101.70 |

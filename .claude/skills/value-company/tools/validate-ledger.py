@@ -10,12 +10,17 @@ Checks:
     weighted ERP matches exposures, terminal growth ≤ risk-free rate, years are consecutive
   - the ratings table: the snapshot file exists and is no older than RATINGS_TABLE_MAX_DAYS
   - staleness: rates and ERP past their windows are errors; other market inputs past 90 days warn
+  - the United States row of country.exposures carries the US default spread on top of the mature premium
+  - one date for each kind of number: balance-sheet items match meta.latest_filing, which must be the newest
+    report a company of this type has filed; income and cash-flow items cover one period; no input cites a
+    dataset snapshot when a newer edition sits in sources/market-data
 
 Usage: python3 validate-ledger.py <inputs.yaml> [--schema <ledger-schema.yaml>]
 Exit 1 on any ERROR. Warnings do not fail.
 """
 import json
 import os
+import re
 import sys
 from datetime import date, datetime
 
@@ -40,6 +45,20 @@ MAX_AGE_DAYS = {
 RATINGS_TABLE_MAX_DAYS = 400
 PRICE_MAX_DAYS = 14
 US_DOWNGRADE = date(2025, 5, 16)     # Moody's moved the US from Aaa to Aa1
+
+# One date for each kind of number.
+# A US filer reports every quarter and has 40 to 45 days to file, so on any analysis date the newest balance
+# sheet is at most about 135 days old. A foreign filer may report only twice a year.
+LATEST_FILING_MAX_DAYS = {"public": 140, "foreign-public": 290}
+HOLDINGS_MAX_DAYS = 140
+# Amounts on a balance sheet. They feed the market-value debt ratio and the bridge from firm value to equity
+# value, where they sit beside today's share price, so they come from the latest filed balance sheet.
+BALANCE_SHEET_FIELDS = ["debt_face", "debt_book", "debt_market", "lease_debt", "off_balance_sheet_debt", "debt_total",
+                        "cash", "minority_interests", "cross_holdings", "options_value"]
+# Amounts for a period. Coverage, margins and returns divide one by another, so they cover the same period.
+FLOW_FIELDS = ["revenue", "ebit", "ebitda_standardized", "interest_expense", "net_income", "da", "capex", "change_wc"]
+US_NAMES = {"united states", "united states of america", "us", "usa"}
+SNAPSHOT_NAME = re.compile(r"^(.+)-(\d{4}-\d{2}-\d{2})\.[A-Za-z0-9]+$")
 LIST_FIELDS_WITH_SOURCE = ["company.history", "company.rd_history", "country.exposures", "forecast.years", "forecast.stress_cases", "peers", "governance.controlling_holders"]
 SCALAR_LISTS = ["company.history", "company.rd_history", "country.exposures", "beta.segments", "forecast.years", "forecast.stress_cases", "peers",
                 "governance.board", "governance.controlling_holders", "meta.omitted"]
@@ -118,7 +137,7 @@ def main(argv):
             for k in ("source", "as_of"):
                 if not leaf.get(k):
                     errors.append("{} is missing {}".format(path, k))
-            extra = set(leaf) - {"value", "source", "as_of", "note", "estimate", "range"}
+            extra = set(leaf) - {"value", "source", "as_of", "note", "estimate", "range", "dated_exception"}
             if extra:
                 errors.append("{} has unexpected keys {} (an unquoted comma in a string?)".format(path, sorted(map(str, extra))))
             if leaf.get("as_of") and not parse_date(leaf["as_of"]):
@@ -172,6 +191,24 @@ def main(argv):
         stated = num("country.weighted_erp")
         if stated is not None and abs(werp - stated) > 0.0005:
             errors.append("country.weighted_erp {:.4f} does not match the exposures ({:.4f})".format(stated, werp))
+    # The United States carries a country risk premium of its own since Moody's moved it to Aa1: the implied
+    # premium on the S&P 500 is the United States premium, and the mature-market premium is that figure less
+    # the US default spread. The Colgate-Palmolive run priced US sales at the mature premium with nothing added.
+    mat = val(get(L, "market.mature_erp"))
+    us_spread = val(get(L, "market.sovereign_default_spread")) if get(L, "meta.currency") == "USD" else None
+    if isinstance(mat, (int, float)):
+        for i, r in enumerate(exposures):
+            if not isinstance(r, dict) or r.get("erp") is None:
+                continue
+            name = str(r.get("country", "")).strip().lower().replace(".", "")
+            if float(r["erp"]) < mat - 0.00005:
+                errors.append("country.exposures[{}] ({}) has a premium of {:.4f}, below market.mature_erp {:.4f}; no market "
+                              "is priced below the mature-market premium".format(i, r.get("country"), float(r["erp"]), mat))
+            elif name in US_NAMES and isinstance(us_spread, (int, float)) and us_spread > 0 and float(r["erp"]) < mat + us_spread - 0.0005:
+                errors.append("country.exposures[{}] prices United States sales at {:.4f}, but the United States carries its own "
+                              "default spread of {:.4f}: its premium is market.mature_erp {:.4f} plus that spread. If {:.4f} is the "
+                              "implied premium on the S&P 500, it is the United States premium, and mature_erp should be that "
+                              "figure less the spread".format(i, float(r["erp"]), us_spread, mat, mat))
     segments = get(L, "beta.segments") or []
     if segments:
         wsum = sum(float(r.get("weight", 0)) for r in segments)
@@ -229,6 +266,100 @@ def main(argv):
                           pdate, abs((adate - pdate).days), adate, PRICE_MAX_DAYS))
     if get(L, "meta.type") == "delisted" and get(L, "company.deal_price") is None:
         errors.append("company.deal_price is missing; a delisted company records both the unaffected price and the deal price")
+
+    # --- one date for each kind of number --------------------------------------------------------
+    # A debt ratio built from year-end debt and today's share price mixes two dates. The Colgate-Palmolive
+    # run did this: debt, cash and minority interests came from the 10-K (2025-12-31) while the share count
+    # came from the 10-Q (2026-09-30) and the price from 2026-11-20. Balance-sheet items come from the
+    # latest filed report; income and cash-flow items share one period; a dataset is read from its newest
+    # edition on file.
+    def exempt(leaf):
+        return isinstance(leaf, dict) and bool(str(leaf.get("dated_exception") or "").strip())
+
+    lf = get(L, "meta.latest_filing")
+    period_end = None
+    if lf is not None:
+        if not isinstance(lf, dict) or not all(lf.get(k) for k in ("form", "period_end", "filed")):
+            errors.append("meta.latest_filing must be a mapping with form, period_end and filed")
+        else:
+            period_end, filed = parse_date(lf["period_end"]), parse_date(lf["filed"])
+            if not period_end or not filed:
+                errors.append("meta.latest_filing period_end and filed must be YYYY-MM-DD")
+                period_end = None
+            elif adate:
+                if filed > adate:
+                    errors.append("meta.latest_filing was filed {}, after the analysis date {}; use the latest report "
+                                  "filed on or before the analysis date".format(filed, adate))
+                limit = LATEST_FILING_MAX_DAYS.get(ctype)
+                if limit is not None and (adate - period_end).days > limit:
+                    errors.append("meta.latest_filing period ends {}, {} days before the analysis date (limit {} for a {} "
+                                  "company); a newer quarterly or interim report has been filed. Fetch it and take the "
+                                  "balance sheet from it".format(period_end, (adate - period_end).days, limit, ctype))
+    if period_end:
+        for name in BALANCE_SHEET_FIELDS:
+            leaf = get(L, "company." + name)
+            d = parse_date(leaf.get("as_of")) if isinstance(leaf, dict) else None
+            if d and d != period_end and not exempt(leaf):
+                errors.append("company.{} is dated {}, but the latest filed balance sheet is {} ({}); take it from that "
+                              "report, or add dated_exception saying why the report does not give it".format(
+                                  name, d, period_end, lf.get("form")))
+        shares = get(L, "company.shares_basic")
+        d = parse_date(shares.get("as_of")) if isinstance(shares, dict) else None
+        if d and d < period_end and not exempt(shares):
+            errors.append("company.shares_basic is dated {}, before the latest filed report ({}); use the cover page "
+                          "of that report".format(d, period_end))
+
+    flow_dates = {}
+    for name in FLOW_FIELDS:
+        leaf = get(L, "company." + name)
+        d = parse_date(leaf.get("as_of")) if isinstance(leaf, dict) else None
+        if d and not exempt(leaf):
+            flow_dates.setdefault(d, []).append(name)
+    if len(flow_dates) > 1:
+        errors.append("income and cash-flow items cover different periods ({}); every one must cover the same twelve "
+                      "months".format("; ".join("{}: {}".format(d, ", ".join(n)) for d, n in sorted(flow_dates.items()))))
+    elif flow_dates and period_end and next(iter(flow_dates)) < period_end:
+        warnings.append("income and cash-flow items are for the year to {}, while the balance sheet is {}; say in the "
+                        "report that coverage and returns use the last full year, or move them to the trailing twelve "
+                        "months".format(next(iter(flow_dates)), period_end))
+
+    # A dataset snapshot cited by an input must be the newest edition of that dataset in sources/market-data.
+    md_dir = os.path.join(os.path.dirname(os.path.abspath(ledger_path)), "sources", "market-data")
+    editions = []
+    if os.path.isdir(md_dir):
+        for fname in sorted(os.listdir(md_dir)):
+            m = SNAPSHOT_NAME.match(fname)
+            if m and parse_date(m.group(2)) and (not adate or parse_date(m.group(2)) <= adate):
+                editions.append((m.group(1), parse_date(m.group(2)), fname))
+
+    def check_editions(node, path):
+        src = node.get("source") if isinstance(node, dict) else None
+        if not isinstance(src, str) or exempt(node):
+            return
+        for family, d, fname in editions:
+            if fname not in src:
+                continue
+            newer = [(d2, f2) for fam2, d2, f2 in editions
+                     if d2 > d and f2 not in src and (family == fam2 or family.startswith(fam2 + "-") or fam2.startswith(family + "-"))]
+            if newer:
+                d2, f2 = max(newer)
+                errors.append("{} cites {} ({}), but {} ({}) is in sources/market-data; use the newer edition, or add "
+                              "dated_exception saying why the older one is the latest for this figure".format(path, fname, d, f2, d2))
+
+    for section in LEAF_SECTIONS:
+        for name, leaf in (L.get(section) or {}).items():
+            check_editions(leaf, "{}.{}".format(section, name))
+    for path in ("country.exposures", "beta.segments"):
+        for i, row in enumerate(get(L, path) or []):
+            check_editions(row, "{}[{}]".format(path, i))
+    check_editions(get(L, "country.weighted_erp"), "country.weighted_erp")
+
+    if adate:
+        for i, row in enumerate(get(L, "governance.controlling_holders") or []):
+            d = parse_date(row.get("as_of")) if isinstance(row, dict) else None
+            if d and (adate - d).days > HOLDINGS_MAX_DAYS and not exempt(row):
+                warnings.append("governance.controlling_holders[{}] is dated {}, {} days before the analysis date; holdings are "
+                                "reported quarterly, so use the latest quarter if it is on file".format(i, d, (adate - d).days))
 
     # --- staleness -------------------------------------------------------------------------------
     if adate:

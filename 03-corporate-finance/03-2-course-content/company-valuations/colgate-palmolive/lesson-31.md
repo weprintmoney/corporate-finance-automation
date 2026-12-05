@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Lesson 31: Growth"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Colgate-Palmolive (CL) — Lesson 31: Growth
@@ -38,11 +38,11 @@ last_updated: 2026-11-21
 
         | Input | Choice | Why | Alternative, and what it is worth |
         |---|---|---|---|
-        | Revenue growth, next year | 2.25% | Analysts' revenue for the next twelve months, $21,764M, against $21,285M for the last twelve | One point higher or lower in years 1 to 5: $65.44 or $58.41 a share |
+        | Revenue growth, next year | 2.25% | Analysts' revenue for the next twelve months, $21,764M, against $21,285M for the last twelve | One point higher or lower in years 1 to 5: $68.40 or $61.01 a share |
         | Revenue growth, years 2 to 5 | 3.1% a year | Consensus revenue grows 3.07% a year from 2027 to 2030; sales grew 3.3% a year from 2016 to 2025 | Same row |
-        | Operating margin | 20.5% next year, rising to 21.3% by year 5 | Consensus margins less about 0.7 points. See below | Consensus as published, 21.2% rising to 22%: $64.27. Margin held at 20.5%: $59.37 |
-        | Sales to capital | 2.2 | Colgate's own ratio is 2.22 (sales of $20,382M on invested capital of $9,169M) and the US household products average is 2.21 | The workbook's global default, 1.79: $61.19 |
-        | Tax rate | 23.5%, rising to 25% by year 10 | Colgate paid 23.1% in 2025 before the write-down and 23.8% in the first nine months of 2026 | 25% from year 1: $61.36 |
+        | Operating margin | 20.5% next year, rising to 21.3% by year 5 | Consensus margins less about 0.7 points. See below | Consensus as published, 21.2% rising to 22%: $67.14. Margin held at 20.5%: $62.04 |
+        | Sales to capital | 2.2 | Colgate's own ratio is 2.22 (sales of $20,382M on invested capital of $9,169M) and the US household products average is 2.21 | The workbook's global default, 1.79: $63.95 |
+        | Tax rate | 23.5%, rising to 25% by year 10 | Colgate paid 23.1% in 2025 before the write-down and 23.8% in the first nine months of 2026 | 25% from year 1: $64.13 |
 
       Why the margin sits below consensus. Analysts forecast operating income on the company's adjusted basis, which leaves out restructuring and similar charges. Our operating income keeps them in. The gap between the two has been $52M, $85M, $122M and $327M in 2023, 2024, 2025 and the first nine months of 2026: $586M over 3.75 years, about $156M a year, or roughly 0.7% of sales (`facts.valuation-input-evidence`). A productivity program expanded in April 2026 is expected to cost $350M to $550M in total, of which $346M is booked, so the charges continue. Using the analysts' margin with our definition of income would count a cost as if it had gone away.
       The company's own history on sales to capital: 2.22 in 2025, which matches the industry almost exactly. This input matters little. Colgate needs so little capital that even the lower default costs only $0.65 a share (`facts.ginzu-sensitivities`).
@@ -81,14 +81,16 @@ last_updated: 2026-11-21
   | Reinvestment $M | 307 | 344 | 389 | 15% of after-tax income |
   | Free cash flow to the firm $M | 3,106 | 3,663 | 4,173 | |
 
-  The margin path is the most optimistic thing in the forecast. It assumes a recovery of more than a point from the trailing 19.17% within a year, then a slow rise. That follows analysts, less the charges they leave out. If the margin simply stayed where it has been for the last twelve months, the value would be $54.73 a share, $7.10 lower (`facts.ginzu-sensitivities`). If it climbed back to the 24.0% of 2017, $70.15. Neither reaches the $98.71 price.
+  The margin path is the most optimistic thing in the forecast. It assumes a recovery of more than a point from the trailing 19.17% within a year, then a slow rise. That follows analysts, less the charges they leave out. If the margin simply stayed where it has been for the last twelve months, the value would be $57.22 a share, $7.38 lower (`facts.ginzu-sensitivities`). If it climbed back to the 24.0% of 2017, $73.28. Neither reaches the $98.71 price.
 
 ## Notes
 
-What this lesson establishes: the revenue, margin and reinvestment inputs to the valuation, and that none of them, within any range the evidence supports, closes the gap to the market price. A margin of 33.3% from year 5 on, or revenue growth of 13.4% a year in years 2 to 5, would be needed (`facts.price-implied-assumptions`). The highest margin in the ten years of sales data we hold was 26.0%, in 2016 (`facts.valuation-arithmetic`).
+2026-11-27: balance sheet moved to the 10-Q for the quarter to 2026-09-30, country risk to the July 2026 table, and the United States premium separated from the mature-market premium; numbers above updated. The professor's workbooks were rerun on 2026-11-27 with the corrected inputs.
 
-The year-by-year figures above come from a replication of the workbook's valuation sheet, built from the formulas in the professor's original file. The replication reproduces all six results read from the filled workbook to the cent, so we treat its year-by-year path as the workbook's. It is labelled a replication because the filled workbook itself is not in the folder.
+What this lesson establishes: the revenue, margin and reinvestment inputs to the valuation, and that none of them, within any range the evidence supports, closes the gap to the market price. A margin of 31.9% from year 5 on, or revenue growth of 12.3% a year in years 2 to 5, would be needed (`facts.price-implied-assumptions`). The highest margin in the ten years of sales data we hold was 26.0%, in 2016 (`facts.valuation-arithmetic`).
 
-Cross-check. The repo model's section 6 uses analysts' revenue and margins for 2026 to 2028 as published (`forecast.years`), the same 2.2144 sales-to-capital ratio and no deduction for restructuring. It is not the valuation. Its value, $60.85, is compared with the workbook's in lesson 34.
+The year-by-year figures above come from a replication of the workbook's valuation sheet, built from the formulas in the professor's original file. The replication reproduces all four results read from the filled workbook on 2026-11-27 to the cent, so we treat its year-by-year path as the workbook's. It is labelled a replication because the filled workbook itself is not in the folder.
+
+Cross-check. The repo model's section 6 uses analysts' revenue and margins for 2026 to 2028 as published (`forecast.years`), the same 2.2144 sales-to-capital ratio and no deduction for restructuring. It is not the valuation. Its value, $64.15, is compared with the workbook's in lesson 34.
 
 Confidence: high on history; moderate on the forecast. Revenue growth is the firm part: history, analysts and management are within a point of each other. The margin is the soft part, and we have said which way it leans.

@@ -33,6 +33,7 @@ meta:
   fiscal_year_end:    {type: string, required_for: [all], description: "e.g. 12-31"}
   base_year:          {type: integer, required_for: [all], description: "Latest full fiscal year used as the base"}
   analysis_date:      {type: date, required_for: [all], description: "The date the valuation is as of. Every market input must be from within its window of this date. For a delisted company, the last unaffected trading day before the deal, so the value can be compared with the deal price on the same rates"}
+  latest_filing:      {type: mapping, required_for: [public, foreign-public], description: "{form, period_end, filed}: the newest annual, quarterly or interim report filed on or before analysis_date. Every balance-sheet item in company.* (debt, leases, cash, minority interests, cross holdings, options) carries period_end as its as_of, so the debt ratio and the equity bridge sit on one balance sheet beside one share price. A leaf the report does not give keeps its older date and adds dated_exception with the reason. The validator rejects a period_end more than 140 days before analysis_date for a public company (290 for foreign-public)"}
   price_basis:        {type: string, required_for: [delisted], description: "last-unaffected or deal: which one company.share_price is"}
   analyst:            {type: string, required_for: [all]}
   omitted:            {type: list, required_for: [], description: "Fields left out, each with a one-line reason"}
@@ -51,14 +52,14 @@ market:
   govt_bond_rate:      {type: rate, required_for: [all], used_by: [5, 12, 18], description: "10-year government bond yield in meta.currency on the analysis date. Base for the cost of debt: rating default spreads are measured over it"}
   sovereign_default_spread: {type: rate, required_for: [all], used_by: [5], description: "Default spread for the government's rating (US: Aa1 since Moody's May 2025 downgrade). 0 only for a Aaa government, with the rating cited"}
   risk_free_rate:      {type: rate, required_for: [all], used_by: [5, 13, 32], description: "govt_bond_rate − sovereign_default_spread. Base for the cost of equity; the validator checks the identity"}
-  mature_erp:          {type: rate, required_for: [all], used_by: [6, 13], description: "Implied equity risk premium measured over risk_free_rate (Damodaran's 'with default spread' figure, not the one over the Treasury)"}
+  mature_erp:          {type: rate, required_for: [all], used_by: [6, 13], description: "Mature-market premium: the implied premium on the S&P 500 measured over risk_free_rate (Damodaran's 'with default spread' figure, which is the United States premium) minus the US sovereign default spread. Equal to the implied premium only while the US was rated Aaa (before 2025-05-16)"}
   ratings_table:       {type: string, required_for: [all], used_by: [12, 18], description: "Path, relative to inputs.yaml, of the ratings-spreads.json snapshot this valuation uses (sources/market-data/ratings-spreads-<as_of>.json); as_of is the table's own date"}
   tax_rate_marginal:   {type: rate, required_for: [all], used_by: [9, 12, 13, 17, 18, 21], description: "Statutory marginal rate in the home country"}
   tax_rate_effective:  {type: rate, required_for: [], used_by: [30], description: "Base-year effective rate, if used for base-year cash flow"}
   terminal_growth:     {type: rate, required_for: [all], used_by: [15, 19, 32, 34], description: "Perpetual growth rate; must not exceed risk_free_rate"}
 
 country:
-  exposures:           {type: list, required_for: [all], used_by: [7, 16], description: "Rows of {country, weight, erp, measure}; weights sum to 1; measure is revenues, production, or assets"}
+  exposures:           {type: list, required_for: [all], used_by: [7, 16], description: "Rows of {country, weight, erp, measure}; weights sum to 1; measure is revenues, production, or assets. Each erp is mature_erp plus that market's country risk premium; the United States row carries the US default spread (0.22% at Aa1), so it equals the implied premium on the S&P 500"}
   weighted_erp:        {type: rate, required_for: [all], used_by: [7, 13], description: "Sum of weight × erp; the model recomputes and checks it"}
 
 beta:

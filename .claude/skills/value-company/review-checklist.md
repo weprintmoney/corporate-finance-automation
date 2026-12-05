@@ -3,7 +3,7 @@ title: "Review checklist — adversarial pass before a valuation is final"
 status: active
 owner: weprintmoney
 created: 2026-10-24
-last_updated: 2026-10-24
+last_updated: 2026-11-27
 ---
 
 # Review checklist
@@ -32,10 +32,16 @@ The first eleven items are errors that were actually made in the SolarWinds proj
 13. **Currency consistency.** Risk-free rate, ERP, cash flows, and the debt rate are all in `meta.currency`.
 14. **Dates.** Every market input has an `as_of`, and the validator passes its windows (rates 14 days, ERP 45, ratings table and betas 400). No current rate, premium, beta or spread is taken from a lesson spreadsheet or an earlier valuation.
 14a. **Risk-free rate and ERP on the same base.** `market.risk_free_rate` = `govt_bond_rate` − `sovereign_default_spread`, and `mature_erp` is the implied premium over that netted rate. A gross Treasury rate paired with a premium over the netted rate (or the reverse) is a finding.
+14a-2. **United States premium.** For a valuation dated after 2025-05-16, the implied premium on the S&P 500 is the United States premium, `market.mature_erp` is that figure less the US default spread, and the United States row of `country.exposures` is priced at the implied premium, not at the mature premium. Check the numbers against Damodaran's latest country risk table (mature and United States rows).
 14b. **Cost of debt base.** A rating-based cost of debt is the government bond rate plus the spread, not the netted risk-free rate plus the spread. `model-output.md` section 1 shows which.
 14c. **Debt that is easy to miss.** Check the lease note for leases signed but not yet commenced, the commitments and guarantees notes for joint-venture or special-purpose-vehicle debt, and the debt note for capitalized interest. Each one is in the ledger or ruled out with the note cited.
 14d. **Inflated coverage.** If the company lengthened depreciation lives or capitalizes interest, the synthetic rating is recomputed without the benefit and the difference is stated.
 14e. **One date for price and rates.** The share price and every market input sit within their windows of `meta.analysis_date`. For a delisted company that date is the last unaffected trading day, and the report compares value with both `company.share_price` and `company.deal_price`.
+14f. **One balance sheet.** Debt, leases, cash, minority interests, cross holdings and the share count all come from `meta.latest_filing`, and that report is the newest one filed by the analysis date. Open `sources/filings/` and confirm no later 10-Q or interim report is on file or on the regulator's site. Year-end debt beside a current share price is a finding.
+14g. **One period.** Interest coverage, margins and returns divide figures for the same twelve months. If the report quotes a full-year ratio beside a current balance sheet, it says so in the sentence.
+14h. **Newest edition.** Country risk, betas, ratings spreads and holdings are the newest edition published by the analysis date (country risk: July edition from July on; holdings: the latest quarter). The `as_of` in the ledger is the edition's date, not the date of the filing that names the holder.
+14i. **Spreadsheets match the ledger.** For each of the professor's spreadsheets, every input cell is the same number and the same date as the ledger field it comes from, and the spreadsheets agree with each other (debt, cash, shares, operating income, interest).
+14j. **Open questions closed.** Every row under "Open questions" in the company README is either settled in the report or stated there as a judgment call. A question left open in the README and silent in the report is a finding.
 15. **Peers.** Same fiscal period, same multiple definition (numerator and denominator match), and the peer list in the ledger matches the one used in lesson 35.
 16. **Options and RSUs.** Valued as a claim and subtracted from equity value; per-share value uses basic shares, not diluted.
 17. **Cash.** The cash figure used in net debt matches the balance sheet, and lesson 33 says whether it is valued at face, discounted, or at a premium.

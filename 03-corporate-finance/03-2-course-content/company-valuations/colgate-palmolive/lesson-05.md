@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Lesson 05: The Risk-Free Rate"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Colgate-Palmolive (CL) — Lesson 05: The Risk-Free Rate
@@ -32,8 +32,10 @@ last_updated: 2026-11-21
   - What currency will the analysis use, and why? US dollars: the statements, forecasts and share price are in dollars, and one currency throughout keeps inflation assumptions consistent (`meta.currency`).
   - What is the 10-year government bond rate in that currency on the analysis date, and what is the government's rating? 5.04% at the close on 2026-11-19, the latest close before the analysis date (`market.govt_bond_rate`). Moody's rates the United States Aa1.
   - What default spread goes with that rating, and what risk-free rate is left after netting it? 0.22%; 4.82% (`market.sovereign_default_spread`, `market.risk_free_rate`).
-  - Is the equity risk premium measured over that same risk-free rate, or over the gross bond rate? Over the netted rate. Damodaran's start-of-November premium is 3.61% over his dollar risk-free rate of 4.72% and 3.39% over the Treasury rate of 4.94%; the ledger uses the first pairing (`facts.rates-snapshot`, `market.mature_erp`). The Treasury rate rose 0.10 points between the start of the month and 2026-11-19, inside the 0.25-point tolerance in the skill, so one cost of capital is shown.
+  - Is the equity risk premium measured over that same risk-free rate, or over the gross bond rate? Over the netted rate. Damodaran's start-of-November premium is 3.61% over his dollar risk-free rate of 4.72% and 3.39% over the Treasury rate of 4.94%; the ledger uses the first pairing (`facts.rates-snapshot`). That 3.61% is the premium on the S&P 500, so it is the premium for the United States. The mature-market premium is that less the 0.22% default spread, 3.39% (`market.mature_erp`), and it too is measured over the netted rate. The Treasury rate rose 0.10 points between the start of the month and 2026-11-19, inside the 0.25-point tolerance in the skill, so one cost of capital is shown.
 
 ## Notes
+
+2026-11-27: balance sheet moved to the 10-Q for the quarter to 2026-09-30, country risk to the July 2026 table, and the United States premium separated from the mature-market premium; numbers above updated.
 
 The risk-free rate is 4.82% in US dollars. It is the least uncertain input in the cost of capital: a market rate, read from the Federal Reserve's public series, with one published adjustment. The only judgment is whether to net the 0.22%; the course now does, and the equity risk premium is measured to match. Cost of debt is the exception to the netting: default spreads for company ratings are measured over the Treasury rate, so lesson 12 adds its spread to 5.04%, not to 4.82%.

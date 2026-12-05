@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Lesson 30: Cash Flows"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Colgate-Palmolive (CL) — Lesson 30: Cash Flows
@@ -32,24 +32,24 @@ last_updated: 2026-11-21
         - The $919M write-down is added back, and restructuring and litigation charges are left in, because Colgate books such charges most years (README, decisions). The alternative, reported operating income of $3,306M, would treat a non-cash, one-time charge as a yearly cost.
         - Stock-based compensation, $155M, is left as an expense and not added back (`modeling_choices.sbc_treatment`). Shares given to employees are a real cost to the other shareholders.
         - Acquisitions are left out of this figure and shown separately. Colgate paid $293M for one in 2025. Counted, FCFF is $3,285.8M (`facts.fcff-fcfe-2021-2025`).
-      The discount rate that pairs with FCFF is the cost of capital, 8.34%, because the cash flow is before payments to lenders and so belongs to lenders and shareholders together. FCFE pairs with the cost of equity, 8.76%. Dividends, the third cash flow the lecture names, would also pair with the cost of equity. Mixing them, for instance discounting FCFF at the cost of equity, is the error the lecture warns against.
+      The discount rate that pairs with FCFF is the cost of capital, 8.16%, because the cash flow is before payments to lenders and so belongs to lenders and shareholders together. FCFE pairs with the cost of equity, 8.54%. Dividends, the third cash flow the lecture names, would also pair with the cost of equity. Mixing them, for instance discounting FCFF at the cost of equity, is the error the lecture warns against.
 
 ## Cumulative Project — Questions for This Lesson
 
 - **What is the current cost of equity and capital for your firm? How might these numbers change in the future?**
-  Cost of equity 8.76%; cost of capital 8.34% (model-output.md §1). Built from a riskfree rate of 4.82%, a levered beta of 0.7321, an equity risk premium of 5.38% weighted by where Colgate sells, a pre-tax cost of debt of 5.74%, and debt at 9.34% of value.
+  Cost of equity 8.54%; cost of capital 8.16% (model-output.md §1). Built from a riskfree rate of 4.82%, a levered beta of 0.7287, an equity risk premium of 5.10% weighted by where Colgate sells, a pre-tax cost of debt of 5.74%, and debt at 8.78% of value.
   How they might change, and what the valuation assumes:
 
   | Reason for change | Cost of capital | Treatment |
   |---|---|---|
-  | None: today's rate | 8.34% | Used for years 1 to 5 |
-  | The company matures further | 8.43% | Used from year 10 on, reached in steps over years 6 to 10. It is the riskfree rate plus the 3.61% premium for a mature market, the rate of a typical mature company |
+  | None: today's rate | 8.16% | Used for years 1 to 5 |
+  | The company matures further | 8.21% | Used from year 10 on, reached in steps over years 6 to 10. It is the riskfree rate plus the 3.39% premium for a mature market, the rate of a typical mature company |
   | The workbook's own default for a mature company | 9.05% | Not used; quoted. It adds the workbook's January premium of 4.23% to today's riskfree rate, mixing two dates |
-  | Colgate moves to 20% debt, as lesson 19 recommends | 8.22% | Not in the base case; valued in lesson 34 |
-  | The beta is wrong: 0.41 to 0.80 | 6.77% to 8.67% | Sensitivity: $60.56 a share at 8.67%; at 6.77%, $68.32 if the rate fades to 8.43% after year 5 and about $91.88 if it lasts forever |
-  | The equity risk premium is higher after the November fall in share prices | up to 8.57% | Sensitivity only (`facts.erp-november-bound`) |
+  | Colgate moves to 20% debt, as lesson 19 recommends | 8.04% | Not in the base case; valued in lesson 34 |
+  | The beta is wrong: 0.41 to 0.80 | 6.68% to 8.50% | Sensitivity: $63.23 a share at 8.50%; at 6.68%, $70.99 if the rate fades to 8.21% after year 5 and about $94.31 if it lasts forever |
+  | The equity risk premium is higher after the November fall in share prices | up to 8.40% | Sensitivity only (`facts.erp-november-bound`) |
 
-  Two things to notice. First, for most companies the cost of capital falls as they mature. For Colgate the stable rate (8.43%) is a little above today's (8.34%), because Colgate is already less risky than the average mature company. We accept the small rise: assuming Colgate stays safer than average forever is a stronger claim than we want to make, and it is worth only $0.81 a share (`facts.ginzu-sensitivities`). Second, the beta uncertainty from lessons 8 to 10 matters to value, and how much depends on how long a low rate lasts. At the large-peer beta of 0.41 the cost of capital is 6.77% (`facts.peer-betas-capital-iq`). If that applies for five years and then fades to the mature rate, a share is worth $68.32 against $61.83 in the base case. If it lasts forever, a share is worth about $91.88 (`facts.ginzu-peer-beta-cases`). At 8.67% it is $60.56 (`facts.professor-spreadsheet-results`). So the valuation rests on the cost of capital moving toward the mature-company rate over time, which is the workbook's default.
+  Two things to notice. First, for most companies the cost of capital falls as they mature. For Colgate the stable rate (8.21%) is a little above today's (8.16%), because Colgate is already less risky than the average mature company. We accept the small rise: assuming Colgate stays safer than average forever is a stronger claim than we want to make, and it is worth only $0.49 a share (`facts.ginzu-sensitivities`). Second, the beta uncertainty from lessons 8 to 10 matters to value, and how much depends on how long a low rate lasts. At the large-peer beta of 0.41 the cost of capital is 6.68% (`facts.peer-betas-capital-iq`). If that applies for five years and then fades to the mature rate, a share is worth $70.99 against $64.61 in the base case. If it lasts forever, a share is worth about $94.31 (`facts.ginzu-peer-beta-cases`). At 8.50% it is $63.23. The values at 6.68% and 8.50% come from the repo's replication of the valuation workbook (valuation-cross-checks-output.md §4). So the valuation rests on the cost of capital moving toward the mature-company rate over time, which is the workbook's default.
 
 - **Estimate the free cash flows to the firm & equity in the most recent five years for your firm?**
   In $ millions (`facts.fcff-fcfe-2021-2025`):
@@ -71,7 +71,9 @@ last_updated: 2026-11-21
 
 ## Notes
 
-What this lesson establishes: the base cash flow, the pairing of FCFF with the 8.34% cost of capital, and the fact that reinvestment has been near zero.
+2026-11-27: balance sheet moved to the 10-Q for the quarter to 2026-09-30, country risk to the July 2026 table, and the United States premium separated from the mature-market premium; numbers above updated. The professor's workbooks were rerun on 2026-11-27 with the corrected inputs.
+
+What this lesson establishes: the base cash flow, the pairing of FCFF with the 8.16% cost of capital, and the fact that reinvestment has been near zero.
 
 Why the valuation's starting point differs from the 2025 figures above. The workbook starts from the twelve months to 2026-09-30: operating income of $4,080M (reported $3,161M plus the $919M write-down), taxed at the 23.5% rate Colgate actually pays, rising to the 25% statutory rate by year 10 (`facts.ginzu-inputs`). The model's section 6 cross-check starts from 2025 and taxes at 25% throughout. Each is stated where used.
 

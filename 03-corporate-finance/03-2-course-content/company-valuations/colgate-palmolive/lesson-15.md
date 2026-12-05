@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Lesson 15: Time Weighting Cash Flows"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Colgate-Palmolive (CL) — Lesson 15: Time Weighting Cash Flows
@@ -34,10 +34,12 @@ last_updated: 2026-11-21
 - **If you can identify a typical project for your firm, what pattern of cash flows do you foresee for the project?**
   For the typical project, a product line or a plant behind an existing brand: a modest outlay in the first year or two, a launch period when advertising is heavy and cash flow is low or negative, then many years of steady, slowly growing cash flow with small top-up spending. There is usually no natural end date, so a project analysis needs a terminal value, and for Colgate most of a project's worth will sit in it. That makes the growth rate after the forecast years (3% or less for a single product) and the assumption about how long the brand holds its price the two inputs that matter.
   For an acquisition the pattern is different and worse: the whole price is paid on day one, the benefits depend on growth that has to be forecast, and the 2025 write-down shows what happens when the forecast is wrong. The filing gives the cause as lower category growth and weaker performance than expected, particularly in China (`facts.skin-health-writedown-2025`).
-  The discount rate should be the division's, not the company's: 8.67% for household and personal products, 7.24% for pet food (lesson 13), and higher for a project in Latin America or Africa (lesson 16).
+  The discount rate should be the division's, not the company's: 8.47% for household and personal products, 7.12% for pet food (lesson 13), and higher for a project in Latin America or Africa (lesson 16).
 
 ## Notes
 
 This lesson sets no new number. It fixes two rules for later: perpetual growth is capped by the risk-free rate, 4.82%, and we use 3%; and the money already lost on acquisitions is sunk and stays out of any forward-looking decision, while staying in invested capital when we measure how management has done (lesson 14). Those are different questions and they get different treatments.
 
 Confidence: the description of typical projects is our reading of the filings, not something Colgate discloses project by project. No project-level cash flows are in the sources, so no net present value was computed.
+
+2026-11-27: balance sheet moved to the 10-Q for the quarter to 2026-09-30, country risk to the July 2026 table, and the United States premium separated from the mature-market premium; numbers above updated.

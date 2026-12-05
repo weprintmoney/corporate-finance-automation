@@ -33,7 +33,7 @@ Supporting files in this skill folder:
 | `walkthrough-template.md` | The fixed section shape and the plain-language rules for `walkthrough.md`. |
 | `review-checklist.md` | The adversarial pass run before the report is final. |
 | `tools/build-question-bank.py` | Rebuilds `question-bank.yaml` from the lesson files and the seeds. |
-| `tools/validate-ledger.py` | Checks `inputs.yaml` for missing fields, missing sources, and broken identities. |
+| `tools/validate-ledger.py` | Checks `inputs.yaml` for missing fields, missing sources, broken identities, stale inputs and mixed dates (rule 10). |
 | `tools/model.py` | Cost of capital, optimal debt, value of moving, FCFE vs. cash returned, DCF, multiples. |
 | `tools/check-walkthrough.py` | Confirms every number in `walkthrough.md` traces to the ledger or the model output. |
 | `tools/fetch-peer-facts.py` | Peer fundamentals from SEC XBRL company facts plus each peer's closing price on the analysis date, as a source document for `peers`. |
@@ -51,6 +51,12 @@ CI runs the validator, the model and the walkthrough check on every company fold
 7. **Sources are documents, not search results.** A fact from a filing is cited to the file in `sources/` and the note or section inside it. A fact from the web is fetched, saved into `sources/`, and cited from there.
 8. **Branch, PR, admin merge.** Direct push to `main` is blocked.
 9. **No placeholders.** A number that can't be sourced is omitted (listed under `meta.omitted`) or marked `estimate: true` with a range and a source that says what the estimate rests on. The validator rejects `source: placeholder`.
+10. **One date for each kind of number.** Numbers that are divided by, added to or compared with each other come from the same date, and that date is the latest one available on the analysis date.
+    - *Balance-sheet items* (debt, leases, cash, minority interests, cross holdings, options, share count) come from the newest report filed on or before the analysis date, the 10-Q if one has been filed since the 10-K. Record that report in `meta.latest_filing`. Year-end debt beside today's share price is the mistake this rule prevents.
+    - *Income and cash-flow items* (revenue, operating income, interest, net income, depreciation, capital spending) all cover the same twelve months. Interest coverage and returns never divide one period by another.
+    - *Datasets* (country risk, betas, ratings spreads, holdings) are read from the newest edition published by the analysis date. Damodaran's country risk table has a January and a July edition; from July on, use July.
+    - *The professor's spreadsheets* take the same vintage of every input as the ledger and as each other. A cell filled from a different date than the ledger is a finding.
+    - A number the latest source does not give (a 10-Q has no lease note) keeps its older date and carries `dated_exception: "<why>"` in the ledger. The validator rejects everything else.
 
 ## Scope argument
 
@@ -69,6 +75,7 @@ Ask once: **"Which company?"** Then, from the company's own filings or site, set
 - Name, ticker or none, legal form, home country, reporting currency, fiscal year end.
 - **Type**: `public` (listed, files with a regulator), `delisted` (filings exist up to a date, no live price), `private` (no public filings), `foreign-public` (listed outside the US).
 - **Base year**: the latest full fiscal year with a complete set of statements.
+- **Latest filing**: the newest annual, quarterly or interim report filed on or before the analysis date (form, period end, filing date). Balance-sheet items come from it, not from the base year, when it is newer (rule 10).
 - **Analysis date**: the date every market input and the share price must come from. For a listed company, today. For a delisted company, the last unaffected trading day before the deal was announced or leaked (the fairness opinion usually names it), so the value can be compared with both the unaffected price and the deal price on the rates that held when the deal was struck. Valuing a past deal with today's rates is the mistake this rule prevents; the validator rejects a share price more than 14 days from the analysis date.
 - **Analysis currency** and the reason (lesson 5).
 - Any event that changes how the numbers should be read (pending sale, recent spin-off, restatement).
@@ -93,11 +100,12 @@ Follow `source-plans.md` for the company's type. Produce:
      - `govt_bond_rate`: the latest 10-year close (`fred_latest.treasury_10y`), dated by its own date.
      - `sovereign_default_spread`: `damodaran_monthly.us_sovereign_default_spread`.
      - `risk_free_rate`: the bond rate minus that spread.
-     - `mature_erp`: `damodaran_monthly.implied_erp_over_dollar_riskfree`. That is the premium measured over the netted rate; never pair it with the gross Treasury rate.
+     - `mature_erp`: `damodaran_monthly.implied_erp_over_dollar_riskfree` minus `damodaran_monthly.us_sovereign_default_spread`. The implied premium on the S&P 500, measured over the netted rate, is the premium for the **United States**. Since Moody's moved the US to Aa1 in May 2025, Damodaran's mature-market premium is that figure less the US default spread (July 2026: 4.42% for the US, 4.20% mature). Never pair either with the gross Treasury rate.
+     - `country.exposures`: the United States row is priced at the implied premium itself (`mature_erp` plus the US spread). Every other row is `mature_erp` plus that country's or region's country risk premium from the newest country risk table. Pricing US sales at the mature premium, or calling the implied premium the mature premium, is the mistake the Colgate-Palmolive run made; the validator rejects a United States row below `mature_erp` plus the spread.
      - If the latest close differs from `damodaran_monthly.treasury_10y` by more than 0.25 percentage points, say so in the walkthrough and show the cost of capital at both rates.
   4. For a non-US currency, use that government's bond and the default spread for its rating from `country-risk.json` (lesson 5).
 
-  Every snapshot carries an `as_of` date, and the validator rejects inputs past their windows: 14 days for rates, 45 for the ERP, 400 for the ratings table and betas.
+  Every snapshot carries an `as_of` date, and the validator rejects inputs past their windows: 14 days for rates, 45 for the ERP, 400 for the ratings table and betas. It also rejects an input that cites one snapshot in `sources/market-data/` when a newer edition of the same dataset sits beside it, so name each snapshot `<dataset>-<as_of>.<ext>`.
 
 Append to `walkthrough.md`: a short section called "Where the numbers come from" that names each group of documents in plain words.
 

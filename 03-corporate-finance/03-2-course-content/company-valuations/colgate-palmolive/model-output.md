@@ -23,23 +23,23 @@ Amounts in millions of USD. Rates as percentages. Ratings from Damodaran's large
 
 | Item | Value | How |
 |---|---|---|
-| Debt (D) | $8,084.0M | company.debt_total |
+| Debt (D) | $7,554.0M | company.debt_total |
 | Equity (E) | $78,466.6M | company.equity_value |
-| Firm value (V = D + E) | $86,550.6M | arithmetic |
-| Debt ratio (D/V) | 9.34% | arithmetic |
-| Debt to equity (D/E) | 0.1030 | arithmetic |
+| Firm value (V = D + E) | $86,020.6M | arithmetic |
+| Debt ratio (D/V) | 8.78% | arithmetic |
+| Debt to equity (D/E) | 0.0963 | arithmetic |
 | Unlevered beta | 0.6796 | beta.unlevered_bottom_up |
-| Levered beta | 0.7321 | unlevered × (1 + (1 − t) × D/E) |
+| Levered beta | 0.7287 | unlevered × (1 + (1 − t) × D/E) |
 | Government bond rate | 5.04% | market.govt_bond_rate |
 | Sovereign default spread | 0.22% | market.sovereign_default_spread |
 | Risk-free rate | 4.82% | market.risk_free_rate (government bond rate − sovereign default spread) |
-| Equity risk premium | 5.38% | country.weighted_erp |
-| Cost of equity | 8.76% | rf + levered beta × ERP |
+| Equity risk premium | 5.10% | country.weighted_erp |
+| Cost of equity | 8.54% | rf + levered beta × ERP |
 | Pre-tax cost of debt | 5.74% | government bond rate plus the spread for the A1/A+ agency rating |
 | Marginal tax rate | 25.00% | market.tax_rate_marginal |
 | After-tax cost of debt | 4.30% | pre-tax × (1 − t) |
-| **Cost of capital (WACC)** | **8.34%** | E/V × ke + D/V × kd × (1 − t) |
-| Cost of capital at book weights | 4.33% | book D/V = 99.37% ; for lesson 13's comparison only |
+| **Cost of capital (WACC)** | **8.16%** | E/V × ke + D/V × kd × (1 − t) |
+| Cost of capital at book weights | 4.33% | book D/V = 99.35% ; for lesson 13's comparison only |
 
 ## 2. Interest coverage and synthetic rating
 
@@ -53,36 +53,36 @@ Agency rating in the ledger: A1/A+.
 
 ## 3. Optimal debt ratio (cost of capital approach)
 
-Firm value held at $86,550.6M (market basis). Unlevered beta relevered at each debt ratio; the rating and the interest rate are iterated until they agree.
+Firm value held at $86,020.6M (market basis). Unlevered beta relevered at each debt ratio; the rating and the interest rate are iterated until they agree.
 
 | Coverage numerator | Optimal debt ratio | WACC at optimum | Rating at optimum | WACC at current ratio (same method) | Annual savings from moving | Value of moving (perpetuity at g) | Debt above (+) or below (−) optimum |
 |---|---|---|---|---|---|---|---|
-| EBIT (chosen) | 30% | 8.14% | BBB | 8.32% | $157.5M | $3,064.4M | $-17,881.2M |
-| EBIT + acquisition amortization | 30% | 8.14% | BBB | 8.32% | $157.5M | $3,064.4M | $-17,881.2M |
-| EBITDA (standardized) | 30% | 8.09% | A- | 8.32% | $200.3M | $3,935.8M | $-17,881.2M |
+| EBIT (chosen) | 30% | 7.96% | BBB | 8.14% | $155.8M | $3,138.8M | $-18,252.2M |
+| EBIT + acquisition amortization | 27% | 7.95% | A- | 8.14% | $166.4M | $3,360.8M | $-15,671.6M |
+| EBITDA (standardized) | 35% | 7.91% | BBB | 8.14% | $202.0M | $4,113.9M | $-22,553.2M |
 
 ### Schedule under the chosen numerator (EBIT)
 
 | Debt ratio | Levered beta | Cost of equity | Coverage | Rating | Pre-tax cost of debt | WACC |
 |---|---|---|---|---|---|---|
-| 0% | 0.680 | 8.48% | n/a | AAA | 5.44% | 8.48% |
-| 9% ← current | 0.730 | 8.75% | 9.97x | AAA | 5.44% | 8.33% |
-| 10% | 0.736 | 8.78% | 8.97x | AAA | 5.44% | 8.31% |
-| 20% | 0.807 | 9.16% | 4.12x | A- | 5.93% | 8.22% |
-| 30% ← optimum | 0.898 | 9.65% | 2.65x | BBB | 6.15% | 8.14% |
-| 40% | 1.019 | 10.30% | 0.88x | CCC | 13.89% | 10.56% |
-| 50% | 1.189 | 11.22% | 0.46x | C | 21.04% | 15.15% |
-| 60% | 1.444 | 12.59% | 0.39x | C | 21.04% | 16.78% |
-| 70% | 1.869 | 14.87% | 0.33x | C | 21.04% | 18.40% |
+| 0% | 0.680 | 8.29% | n/a | AAA | 5.44% | 8.29% |
+| 9% ← current | 0.730 | 8.54% | 10.03x | AAA | 5.44% | 8.14% |
+| 10% | 0.736 | 8.57% | 9.03x | AAA | 5.44% | 8.13% |
+| 20% | 0.807 | 8.94% | 4.14x | A- | 5.93% | 8.04% |
+| 30% ← optimum | 0.898 | 9.40% | 2.66x | BBB | 6.15% | 7.96% |
+| 40% | 1.019 | 10.02% | 0.88x | CCC | 13.89% | 10.38% |
+| 50% | 1.189 | 10.89% | 0.47x | C | 21.04% | 14.97% |
+| 60% | 1.444 | 12.19% | 0.39x | C | 21.04% | 16.59% |
+| 70% | 1.869 | 14.35% | 0.33x | C | 21.04% | 18.21% |
 
 ## 4. Stress test: operating income lower
 
 | Operating income | Numerator used | Optimal debt ratio | WACC at optimum |
 |---|---|---|---|
-| down 0% | $4,225.0M | 30% | 8.14% |
-| down 10% | $3,802.5M | 27% | 8.17% |
-| down 20% | $3,380.0M | 21% | 8.21% |
-| down 30% | $2,957.5M | 21% | 8.24% |
+| down 0% | $4,225.0M | 30% | 7.96% |
+| down 10% | $3,802.5M | 27% | 8.00% |
+| down 20% | $3,380.0M | 21% | 8.03% |
+| down 30% | $2,957.5M | 21% | 8.06% |
 
 ## 5. Free cash flow to equity vs. cash returned
 
@@ -97,69 +97,69 @@ FCFE = net income + non-cash impairments − (capex − D&A) − change in worki
 
 ## 6. Discounted cash flow
 
-Cash flows derived from the ledger's forecast (revenue × margin × (1 − t) − reinvestment). Discounted at the current cost of capital 8.34%; terminal value at 8.34% with perpetual growth 3.00%.
+Cash flows derived from the ledger's forecast (revenue × margin × (1 − t) − reinvestment). Discounted at the current cost of capital 8.16%; terminal value at 8.16% with perpetual growth 3.00%.
 
 Convention: each year's cash flow arrives at year end and is discounted whole years from the start of the forecast; the bridge uses base-year-end debt, cash and options. With an analysis date early in the first forecast year this is the same convention fairness opinions use (value as of the base-year end).
 
 | Year | FCFF | Discount factor | Present value |
 |---|---|---|---|
-| 2026 | $2,925.1M | 0.9230 | $2,699.9M |
-| 2027 | $3,281.3M | 0.8519 | $2,795.4M |
-| 2028 | $3,365.5M | 0.7863 | $2,646.4M |
+| 2026 | $2,925.1M | 0.9245 | $2,704.3M |
+| 2027 | $3,281.3M | 0.8547 | $2,804.6M |
+| 2028 | $3,365.5M | 0.7902 | $2,659.4M |
 
 | Terminal value | Amount | Method |
 |---|---|---|
-| Final-year FCFF grown at g | $64,881.1M | FCFF × (1 + g) ÷ (WACC − g) |
-| Consistent reinvestment | $60,755.9M | after-tax EBIT × (1 − g ÷ stable ROIC 20.00%) ÷ (WACC − g) ← used |
+| Final-year FCFF grown at g | $67,118.8M | FCFF × (1 + g) ÷ (WACC − g) |
+| Consistent reinvestment | $62,851.4M | after-tax EBIT × (1 − g ÷ stable ROIC 20.00%) ÷ (WACC − g) ← used |
 | Terminal reinvestment rate | 15.00% | g ÷ stable ROIC |
 
 | Bridge | Amount |
 |---|---|
-| Present value of explicit cash flows | $8,141.7M |
-| Present value of terminal value | $47,773.7M |
-| **Enterprise value** | **$55,915.3M** |
-| − Debt | $8,084.0M |
-| + Cash | $1,395.0M |
-| − Minority interests | $311.0M |
-| = Equity value before option claims | $48,915.3M |
+| Present value of explicit cash flows | $8,168.4M |
+| Present value of terminal value | $49,665.9M |
+| **Enterprise value** | **$57,834.4M** |
+| − Debt | $7,554.0M |
+| + Cash | $1,612.0M |
+| − Minority interests | $352.0M |
+| = Equity value before option claims | $51,540.4M |
 | − Value of options and RSUs | $543.6M |
-| **Value per share (course method: ÷ basic shares 794.9M)** | **$60.85** |
-| Value per share (shortcut: ÷ diluted shares 811.1M, options ignored) | $60.31 |
-| Value per share with the other terminal value (final-year FCFF grown at g) | $64.93 |
+| **Value per share (course method: ÷ basic shares 794.9M)** | **$64.15** |
+| Value per share (shortcut: ÷ diluted shares 811.1M, options ignored) | $63.54 |
+| Value per share with the other terminal value (final-year FCFF grown at g) | $68.40 |
 | Market or transaction price (market) | $98.71 |
-| Course-method value ÷ price | 0.62x |
+| Course-method value ÷ price | 0.65x |
 
 Sensitivity of value per share (course method) to the stable return on capital, which sets terminal reinvestment (g ÷ ROIC). A return equal to the cost of capital means growth adds no value; a higher one assumes lasting competitive advantage.
 
 | Stable ROIC | Terminal reinvestment rate | Terminal value | Value per share |
 |---|---|---|---|
-| 8.34% | 35.97% | $45,766.2M | $46.02 |
-| 10.00% | 30.00% | $50,034.3M | $50.25 |
-| 12.00% | 25.00% | $53,608.1M | $53.78 |
-| 15.00% | 20.00% | $57,182.0M | $57.32 |
-| 20.00% (ledger) | 15.00% | $60,755.9M | $60.85 |
-| 30.00% | 10.00% | $64,329.8M | $64.39 |
+| 8.16% | 36.76% | $46,757.9M | $48.16 |
+| 10.00% | 30.00% | $51,759.9M | $53.13 |
+| 12.00% | 25.00% | $55,457.1M | $56.80 |
+| 15.00% | 20.00% | $59,154.2M | $60.48 |
+| 20.00% (ledger) | 15.00% | $62,851.4M | $64.15 |
+| 30.00% | 10.00% | $66,548.5M | $67.83 |
 
 The final-year-FCFF terminal value implies a stable ROIC of 32.51% (terminal reinvestment 9.23%).
 
-Value of control, financing lever only: at the optimal cost of capital 8.14% the enterprise value is $58,112.8M and value per share (course method) is $63.62, against $60.85 at the status quo. The other levers (operations, reinvestment, growth period) are judgment calls answered in lesson 34, not computed here.
+Value of control, financing lever only: at the optimal cost of capital 7.96% the enterprise value is $60,163.7M and value per share (course method) is $67.09, against $64.15 at the status quo. The other levers (operations, reinvestment, growth period) are judgment calls answered in lesson 34, not computed here.
 
 Three measures of the gain from moving to the optimal debt ratio. They differ in basis, not in direction:
 
 | Measure | Gain | Per basic share | Basis |
 |---|---|---|---|
-| DCF at the optimal cost of capital (this section) | $2,197.5M | $2.76 | Status quo at 8.34%, which prices today's debt at the A1/A+ agency rating's spread; optimum at 8.14% from the section 3 schedule. Discounts the forecast cash flows |
-| Annual savings capitalized (section 3) | $3,064.4M | $3.86 | Both ends on the schedule's synthetic rates (8.32% to 8.14%); savings on firm value $86,550.6M grown at g in perpetuity |
+| DCF at the optimal cost of capital (this section) | $2,329.3M | $2.93 | Status quo at 8.16%, which prices today's debt at the A1/A+ agency rating's spread; optimum at 7.96% from the section 3 schedule. Discounts the forecast cash flows |
+| Annual savings capitalized (section 3) | $3,138.8M | $3.95 | Both ends on the schedule's synthetic rates (8.14% to 7.96%); savings on firm value $86,020.6M grown at g in perpetuity |
 | Adjusted present value (section 9) | see section 9 | | Tax benefits less expected bankruptcy cost, at debt.bankruptcy_cost |
 
 ## 7. Relative valuation
 
-Company enterprise value = equity $78,466.6M + debt $8,084.0M − cash $1,395.0M = $85,155.6M.
+Company enterprise value = equity $78,466.6M + debt $7,554.0M − cash $1,612.0M = $84,408.6M.
 
 | Multiple | Colgate-Palmolive Company | Peer median | Peers used |
 |---|---|---|---|
-| EV / Revenue | 4.18x | n/a | 0 |
-| EV / EBITDA | 17.54x | n/a | 0 |
+| EV / Revenue | 4.14x | n/a | 0 |
+| EV / EBITDA | 17.39x | n/a | 0 |
 | Price / Earnings | 36.80x | n/a | 0 |
 | Price / Book | 1453.09x | n/a | 0 |
 
@@ -175,13 +175,13 @@ Peer rows marked `estimate: true` in the ledger carry ranges; the medians above 
 | After-tax operating income | $3,168.8M | company.ebit × (1 − marginal tax rate) |
 | Invested capital | $9,169.0M | company.invested_capital |
 | Return on invested capital (ROIC) | 34.56% | after-tax operating income ÷ invested capital |
-| Cost of capital | 8.34% | section 1 |
-| ROIC − cost of capital | 26.22% | arithmetic |
-| Economic value added (EVA) | $2,403.8M | (ROIC − cost of capital) × invested capital |
+| Cost of capital | 8.16% | section 1 |
+| ROIC − cost of capital | 26.39% | arithmetic |
+| Economic value added (EVA) | $2,420.1M | (ROIC − cost of capital) × invested capital |
 | Goodwill share of invested capital | 34.05% | company.goodwill ÷ invested capital |
 | Return on equity (ROE) | 3948.15% | company.net_income ÷ company.equity_book |
-| Cost of equity | 8.76% | section 1 |
-| ROE − cost of equity | 3939.39% | arithmetic |
+| Cost of equity | 8.54% | section 1 |
+| ROE − cost of equity | 3939.61% | arithmetic |
 
 ### By year (company.history)
 
@@ -201,24 +201,24 @@ Value of the firm with no debt = current firm value − present value of tax ben
 
 | Item | Amount |
 |---|---|
-| Current firm value | $86,550.6M |
-| − Tax benefit of current debt (t × D) | $2,021.0M |
-| + Expected bankruptcy cost at the current rating (AAA, default probability 0.07%) | $8.9M |
-| **Unlevered firm value** | **$84,538.5M** |
+| Current firm value | $86,020.6M |
+| − Tax benefit of current debt (t × D) | $1,888.5M |
+| + Expected bankruptcy cost at the current rating (AAA, default probability 0.07%) | $8.8M |
+| **Unlevered firm value** | **$84,140.9M** |
 
 | Debt ratio | Rating | Default probability | Tax benefit | Expected bankruptcy cost | Levered firm value |
 |---|---|---|---|---|---|
-| 0% | AAA | 0.07% | $0.0M | $8.9M | $84,529.6M |
-| 9% ← current | AAA | 0.07% | $1,947.4M | $8.9M | $86,477.0M |
-| 10% | AAA | 0.07% | $2,163.8M | $8.9M | $86,693.4M |
-| 20% | A- | 2.50% | $4,327.5M | $317.0M | $88,549.0M |
-| 30% ← APV optimum | BBB | 7.54% | $6,491.3M | $956.1M | $90,073.6M |
-| 40% | CCC | 59.01% | $7,604.4M | $7,482.9M | $84,659.9M |
-| 50% | C | 85.00% | $5,020.2M | $10,778.7M | $78,780.0M |
-| 60% | C | 85.00% | $5,020.2M | $10,778.7M | $78,780.0M |
-| 70% | C | 85.00% | $5,020.2M | $10,778.7M | $78,780.0M |
+| 0% | AAA | 0.07% | $0.0M | $8.8M | $84,132.1M |
+| 9% ← current | AAA | 0.07% | $1,935.5M | $8.8M | $86,067.6M |
+| 10% | AAA | 0.07% | $2,150.5M | $8.8M | $86,282.6M |
+| 20% | A- | 2.50% | $4,301.0M | $315.5M | $88,126.4M |
+| 30% ← APV optimum | BBB | 7.54% | $6,451.5M | $951.6M | $89,640.8M |
+| 40% | CCC | 59.01% | $7,604.4M | $7,447.7M | $84,297.6M |
+| 50% | C | 85.00% | $5,020.2M | $10,728.0M | $78,433.2M |
+| 60% | C | 85.00% | $5,020.2M | $10,728.0M | $78,433.2M |
+| 70% | C | 85.00% | $5,020.2M | $10,728.0M | $78,433.2M |
 
-APV optimum 30%, firm value $90,073.6M, against $86,477.0M at the current ratio: a gain of $3,596.7M ($4.52 per basic share; compare the two other measures in section 6).
+APV optimum 30%, firm value $89,640.8M, against $86,067.6M at the current ratio: a gain of $3,573.3M ($4.50 per basic share; compare the two other measures in section 6).
 
 - At a bankruptcy cost of 10.00% of firm value, the APV optimum is 34%.
 - At a bankruptcy cost of 40.00% of firm value, the APV optimum is 26%.

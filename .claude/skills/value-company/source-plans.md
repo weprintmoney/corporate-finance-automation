@@ -3,7 +3,7 @@ title: "Source plans — where each ledger field comes from, by company type"
 status: active
 owner: weprintmoney
 created: 2026-10-24
-last_updated: 2026-10-24
+last_updated: 2026-11-27
 ---
 
 # Source plans
@@ -27,8 +27,8 @@ sources/
 
 | Document | Feeds | Name as |
 |---|---|---|
-| 10-K, latest three fiscal years (five if available via XBRL) | `company.*`, `company.history`, `debt.*`, lease note, options note, segment note, geographic revenue | `filings/<ticker>-10k-fy<year>.md` |
-| Latest 10-Q | `company.shares_basic` (cover page), any post-year-end debt change | `filings/<ticker>-10q-<quarter>.md` |
+| 10-K, latest three fiscal years (five if available via XBRL) | income and cash-flow items in `company.*`, balance-sheet items only when no 10-Q has been filed since, `company.history`, `debt.*`, lease note, options note, segment note, geographic revenue | `filings/<ticker>-10k-fy<year>.md` |
+| Latest 10-Q, when one has been filed since the 10-K | `meta.latest_filing`; every balance-sheet item: `company.shares_basic` (cover page), `debt_face`, `debt_book`, `debt_market` (fair value note), `cash`, `minority_interests`, `cross_holdings`; the nine-month figures for trailing-twelve-month revenue, operating income and interest | `filings/<ticker>-10q-<quarter>.md` |
 | DEF 14A (latest proxy) | `governance.board`, `governance.controlling_holders`, `governance.change_of_control_payouts`, `governance.share_classes` | `filings/<ticker>-def14a-<year>.md` |
 | 8-Ks for material events in the base year | context, rating actions, financing changes | `filings/<ticker>-8k-<date>-<topic>.md` |
 | XBRL company-facts (SEC API) | `company.history` numeric series | `filings/<ticker>-multi-year-financials.md` |
@@ -78,7 +78,8 @@ All of these come from `python3 scripts/refresh-market-data.py`, which writes th
 | 10-year Treasury on the analysis date | `market.govt_bond_rate` | `market-rates.json` → `fred_latest.treasury_10y` |
 | US sovereign default spread (Aa1) | `market.sovereign_default_spread` | `market-rates.json` → `damodaran_monthly.us_sovereign_default_spread` |
 | Risk-free rate | `market.risk_free_rate` | govt_bond_rate − sovereign_default_spread |
-| Mature-market ERP, implied, over the risk-free rate | `market.mature_erp` | `market-rates.json` → `damodaran_monthly.implied_erp_over_dollar_riskfree` |
+| Mature-market ERP | `market.mature_erp` | `market-rates.json` → `damodaran_monthly.implied_erp_over_dollar_riskfree` (the United States premium) minus `damodaran_monthly.us_sovereign_default_spread` |
+| United States ERP | the United States row of `country.exposures` | `market-rates.json` → `damodaran_monthly.implied_erp_over_dollar_riskfree` |
 | SOFR (floating-rate debt benchmark) | `debt.kd_pretax_observed` check | `market-rates.json` → `fred_latest.sofr` |
 | Country risk premiums and sovereign default spreads | `country.exposures[].erp`, non-US `sovereign_default_spread` | `country-risk.json` → `countries` |
 | Industry unlevered betas, cash-corrected | `beta.unlevered_bottom_up`, `beta.segments` | `industry-betas.json` → `industries` |

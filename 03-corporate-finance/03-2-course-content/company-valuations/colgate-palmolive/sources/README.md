@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Source Manifest"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Colgate-Palmolive (CL) — Compiled Sources
@@ -67,7 +67,8 @@ Capital IQ standardizes some lines. Its FY2025 EBIT of $4,238M leaves out restru
 | File | What it is |
 |---|---|
 | `market-rates-2026-11-19.json`, `ratings-spreads-2026-01-01.json`, `industry-betas-2026-01-05.json`, `country-risk-2026-07-01.json` | Damodaran and FRED snapshots written by `scripts/refresh-market-data.py` on 2026-11-21, named by their own dates |
-| `country-risk-regions-2026-01-01.md` | Regional country risk premiums and US industry averages read from the professor's valuation workbook |
+| `country-risk-regions-2026-07-01.md` | Regional country risk premiums from Damodaran's July 2026 edition, read on 2026-11-27 from the `Regional Weighted Averages` sheet of `ctrypremJuly26.xlsx` (https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx). The ledger's country risk premiums come from this file |
+| `country-risk-regions-2026-01-01.md` | Regional country risk premiums (January 2026, replaced by the July file above) and US industry averages read from the professor's valuation workbook. Still the source for the US industry averages, which are published once a year |
 | `cl-vs-sp500-monthly-2020-12-to-2026-11.tsv` | Month-end close and dividend-adjusted close for CL, S&P 500 and S&P 500 total return, from Yahoo Finance's chart endpoint. The November 2026 row is the 2026-11-20 close, not a month-end |
 
 ## Still to get

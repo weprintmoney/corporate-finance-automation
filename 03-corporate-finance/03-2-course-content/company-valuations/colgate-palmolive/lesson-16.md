@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Lesson 16: Loose Ends"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Colgate-Palmolive (CL) — Lesson 16: Loose Ends
@@ -23,12 +23,12 @@ last_updated: 2026-11-21
     - Question for Colgate-Palmolive: Which risks does Colgate-Palmolive hedge or insure against (currency, interest rates, commodity, cyber, regulatory), and does the benefit exceed the cost? Could investors diversify any of these more cheaply than the company can hedge them?
     - Sources needed: Derivatives and risk-management disclosures; who owns the shares.
     - Where to find: ledger `facts.currency-and-hedging-2025`, `debt.rate_type`, `debt.currency`, `governance.marginal_investor`, `facts.sales-drivers-2025`; `sources/filings/cl-10k-fy2025.txt` MD&A and note 7; modules-2-4-cross-checks-output.md §4.
-    - Answer: Colgate hedges three risks, none of them heavily (`facts.currency-and-hedging-2025`):
+    - Answer: Colgate hedges three risks, none of them heavily (`facts.currency-and-hedging-2025`, `facts.hedging-debt-2026`):
 
         | Risk | What it does | Size at the end of 2025 |
         |---|---|---|
         | Currency, transactions | Forward and swap contracts, generally no longer than 12 months | $3,535M notional, 26.0% of a year's sales outside the United States |
-        | Currency, investments abroad | Borrows in foreign currency and designates the debt as a hedge of its foreign subsidiaries | $3,942M, 49.3% of debt at carrying value |
+        | Currency, investments abroad | Borrows in foreign currency and designates the debt as a hedge of its foreign subsidiaries | $4,042M on 2026-09-30, 52.4% of debt at carrying value ($3,942M at the end of 2025) |
         | Commodities | Futures, "on a limited basis", mainly at Hill's | $16M, 0.20% of cost of sales |
         | Interest rates | Mix of fixed and floating debt, with swaps | A one-point rise would add $7M to interest, 0.17% of operating income |
 
@@ -42,23 +42,25 @@ last_updated: 2026-11-21
   US dollars. Foreign subsidiaries keep their books in local currencies; assets and liabilities are translated at year-end exchange rates and income at average rates for the year, with translation gains and losses going to equity, not to earnings (`facts.currency-and-hedging-2025`). Subsidiaries in highly inflationary economies are an exception to that treatment. In 2025 foreign exchange reduced reported net sales by 0.3% (`facts.sales-drivers-2025`).
 
 - **What cost of equity/capital would you use for the foreign operations, given currency choice and business?**
-  Dollar rates, different by region, because the risk differs by region even though the currency of the analysis does not. Each region gets the mature premium of 3.61% plus its own country risk premium, with the beta of the business (`facts.regional-hurdle-rates`):
+  Dollar rates, different by region, because the risk differs by region even though the currency of the analysis does not. Each region gets the mature premium of 3.39% plus its own country risk premium, with the beta of the business (modules-2-4-cross-checks-output.md §3). North America is priced at the United States' country risk premium of 0.22%, which brings it to 3.61%, the implied premium on the S&P 500:
 
   | Operation | Share of company sales | Equity risk premium | Cost of equity | Cost of capital |
   |---|---|---|---|---|
-  | Oral, Personal and Home Care, North America | 19.8% | 3.61% | 7.70% | 7.38% |
-  | Latin America | 23.4% | 8.00% | 11.21% | 10.56% |
-  | Europe | 14.5% | 4.65% | 8.53% | 8.14% |
-  | Asia Pacific | 13.8% | 5.10% | 8.89% | 8.46% |
-  | Africa/Eurasia | 5.8% | 7.87% | 11.10% | 10.47% |
-  | Hill's Pet Nutrition, at the mature premium | 22.6% | 3.61% | 6.65% | 6.43% |
+  | Oral, Personal and Home Care, North America | 19.8% | 3.61% | 7.69% | 7.39% |
+  | Latin America | 23.4% | 7.42% | 10.72% | 10.15% |
+  | Europe | 14.5% | 4.32% | 8.25% | 7.91% |
+  | Asia Pacific | 13.8% | 4.80% | 8.63% | 8.25% |
+  | Africa/Eurasia | 5.8% | 7.48% | 10.76% | 10.20% |
+  | Hill's Pet Nutrition, at the United States premium | 22.6% | 3.61% | 6.64% | 6.43% |
 
-  A plant in Brazil should clear about 10.56%, not the company's 8.34%; a pet food plant in Kansas about 6.43%. Two cautions. The regional premiums are January 2026 figures added to a November mature premium. And Hill's is shown at the mature premium only, because two-thirds of its sales are in the United States (`facts.segment-results-2025`); its foreign third would carry more. The company-wide 8.34% already blends all of this through the weighted premium of 5.38%.
+  A plant in Brazil should clear about 10.15%, not the company's 8.16%; a pet food plant in Kansas about 6.43%. Two cautions. The regional premiums are July 2026 figures added to a November mature premium. And Hill's is shown at the United States premium only, because two-thirds of its sales are in the United States (`facts.segment-results-2025`); its foreign third would carry more. The company-wide 8.16% already blends all of this through the weighted premium of 5.10%.
 
 ## Notes
 
-Nothing in this lesson changes a ledger value. It adds regional hurdle rates (7.38% to 10.56% for the same business, depending on where it is) and the finding that Colgate's hedging is light, cheap and mostly done through the currency of its debt.
+Nothing in this lesson changes a ledger value. It adds regional hurdle rates (7.39% to 10.20% for the same business, depending on where it is) and the finding that Colgate's hedging is light, cheap and mostly done through the currency of its debt.
 
 Not done, and why: a foreign-currency valuation (no inflation data in the sources, and it would reproduce the dollar answer); a simulation of value (the valuation lessons use scenarios on the two inputs that matter, the beta and the stable return on capital); payback periods (no project-level data).
 
 Confidence: high on what Colgate hedges, which is disclosed. Moderate on the regional rates, which use regional averages for country risk and assume the same beta everywhere.
+
+2026-11-27: balance sheet moved to the 10-Q for the quarter to 2026-09-30, country risk to the July 2026 table, and the United States premium separated from the mature-market premium; numbers above updated.

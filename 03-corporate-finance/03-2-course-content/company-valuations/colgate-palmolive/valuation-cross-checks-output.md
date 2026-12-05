@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Valuation cross-checks"
 status: draft
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Valuation cross-checks (lessons 29 to 36)
@@ -44,7 +44,7 @@ FCFF = operating income before write-downs × (1 − 25%) + depreciation and amo
 
 Five-year reinvestment with acquisitions counted: 939, 6.26% of after-tax operating income. The 2023 to 2025 rows equal `model-output.md` section 8. Average FCFF 3,032 a year; average FCFE 2,568 a year.
 
-Cost of capital now and later. Now: cost of equity 8.76%, cost of capital 8.34% (`model-output.md` section 1). Stable period in the valuation workbook: riskfree 4.82% + mature premium 3.61% = 8.43%. The workbook's own default would be 4.82% + its January premium 4.23% = 9.05%.
+Cost of capital now and later. Now: cost of equity 8.54%, cost of capital 8.16% (`model-output.md` section 1). Stable period in the valuation workbook: riskfree 4.82% + mature premium 3.39% = 8.21%. The workbook's own default would be 4.82% + its January premium 4.23% = 9.05%.
 
 ## 3. Growth: history, forecasts and fundamentals (lesson 31)
 
@@ -83,98 +83,98 @@ Reinvestment rate needed for 3% growth at a 34.56% return: 8.68%; at a 20% retur
 
 ## 4. Replication of the valuation workbook (lessons 31 to 34)
 
-The filled workbook lives in Google Sheets; only its results are in `professor-spreadsheet/results.md`. This section rebuilds the `Valuation output` sheet from the formulas in `professor-spreadsheet/originals/fcffsimpleginzu.xlsx` and the inputs in `professor-spreadsheet/inputs.md`, to show the year-by-year path and to test further cases. The value of options (439) is taken from `results.md`, not recomputed. Agreement with the six results read from the workbook:
+The filled workbook lives in Google Sheets; only its results are in `professor-spreadsheet/results.md`. This section rebuilds the `Valuation output` sheet from the formulas in `professor-spreadsheet/originals/fcffsimpleginzu.xlsx` and the inputs in `professor-spreadsheet/inputs.md`, to show the year-by-year path and to test further cases. The value of options (439) is taken from `results.md`, not recomputed. The replication agrees to the cent with the four cases read from the workbook on 2026-11-27; the two beta cases were not run in it:
 
 | Case | Value of operating assets, replication | Value per share, replication | Value per share, workbook | Price as % of value |
 |---|---|---|---|---|
-| Base case | 56,717 | $61.83 | $61.83 | 159.64% |
-| Growth in perpetuity 4.82% | 71,007 | $79.74 | $79.74 | 123.78% |
-| Stable return equal to the cost of capital, growth 4.82%, stable cost of capital 8.43% | 50,324 | $53.82 | $53.82 | 183.40% |
-| All sheet defaults (stable cost of capital 9.05%) | 47,989 | $50.90 | $50.90 | 193.94% |
-| Base case, cost of capital 7.84% | 58,305 | $63.82 | $63.82 | 154.66% |
-| Base case, cost of capital 8.67% | 55,698 | $60.56 | $60.56 | 163.00% |
+| Base case | 58,930 | $64.61 | $64.61 | 152.78% |
+| Growth in perpetuity 4.82% | 75,196 | $84.99 | $84.99 | 116.14% |
+| Stable return equal to the cost of capital, growth 4.82%, stable cost of capital 8.21% | 51,739 | $55.60 | $55.60 | 177.55% |
+| All sheet defaults (stable cost of capital 9.05%) | 48,452 | $51.48 | $51.48 | 191.76% |
+| Base case, cost of capital 7.71% | 60,424 | $66.48 | not read | 148.48% |
+| Base case, cost of capital 8.50% | 57,832 | $63.23 | not read | 156.11% |
 
-Base case, replication: present value of ten years 23,776; terminal cash flow 3,995; terminal value 73,570; present value of terminal value 32,940; operating assets 56,717; equity 49,777. The workbook shows 23,776; 3,995; 73,570; 32,940; 56,717; 49,777.
+Base case, replication: present value of ten years 23,985; terminal cash flow 3,995; terminal value 76,676; present value of terminal value 34,945; operating assets 58,930; equity 51,990. The workbook shows 23,985; 3,995; 76,676; 34,945; 58,930; 51,990.
 
 | Year | Revenue growth | Revenue | Operating margin | Operating income | Tax rate | After-tax operating income | Reinvestment | Reinvestment rate | FCFF | Cost of capital | Present value |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 2.25% | 21,764 | 20.50% | 4,462 | 23.5% | 3,413 | 307 | 9.0% | 3,106 | 8.34% | 2,867 |
-| 2 | 3.10% | 22,439 | 20.82% | 4,672 | 23.5% | 3,574 | 316 | 8.8% | 3,258 | 8.34% | 2,775 |
-| 3 | 3.10% | 23,134 | 20.98% | 4,854 | 23.5% | 3,713 | 326 | 8.8% | 3,387 | 8.34% | 2,663 |
-| 4 | 3.10% | 23,851 | 21.14% | 5,042 | 23.5% | 3,857 | 336 | 8.7% | 3,521 | 8.34% | 2,556 |
-| 5 | 3.10% | 24,591 | 21.30% | 5,238 | 23.5% | 4,007 | 344 | 8.6% | 3,663 | 8.34% | 2,454 |
-| 6 | 3.08% | 25,348 | 21.30% | 5,399 | 23.8% | 4,114 | 353 | 8.6% | 3,762 | 8.36% | 2,326 |
-| 7 | 3.06% | 26,124 | 21.30% | 5,564 | 24.1% | 4,223 | 361 | 8.5% | 3,862 | 8.38% | 2,204 |
-| 8 | 3.04% | 26,918 | 21.30% | 5,734 | 24.4% | 4,335 | 370 | 8.5% | 3,965 | 8.39% | 2,087 |
-| 9 | 3.02% | 27,731 | 21.30% | 5,907 | 24.7% | 4,448 | 378 | 8.5% | 4,070 | 8.41% | 1,976 |
-| 10 | 3.00% | 28,563 | 21.30% | 6,084 | 25.0% | 4,563 | 389 | 8.5% | 4,173 | 8.43% | 1,869 |
-| Terminal year | 3.00% | 29,420 | 21.30% | 6,266 | 25.0% | 4,700 | 705 | 15.0% | 3,995 | 8.43% | |
+| 1 | 2.25% | 21,764 | 20.50% | 4,462 | 23.5% | 3,413 | 307 | 9.0% | 3,106 | 8.16% | 2,872 |
+| 2 | 3.10% | 22,439 | 20.82% | 4,672 | 23.5% | 3,574 | 316 | 8.8% | 3,258 | 8.16% | 2,785 |
+| 3 | 3.10% | 23,134 | 20.98% | 4,854 | 23.5% | 3,713 | 326 | 8.8% | 3,387 | 8.16% | 2,677 |
+| 4 | 3.10% | 23,851 | 21.14% | 5,042 | 23.5% | 3,857 | 336 | 8.7% | 3,521 | 8.16% | 2,573 |
+| 5 | 3.10% | 24,591 | 21.30% | 5,238 | 23.5% | 4,007 | 344 | 8.6% | 3,663 | 8.16% | 2,474 |
+| 6 | 3.08% | 25,348 | 21.30% | 5,399 | 23.8% | 4,114 | 353 | 8.6% | 3,762 | 8.17% | 2,349 |
+| 7 | 3.06% | 26,124 | 21.30% | 5,564 | 24.1% | 4,223 | 361 | 8.5% | 3,862 | 8.18% | 2,230 |
+| 8 | 3.04% | 26,918 | 21.30% | 5,734 | 24.4% | 4,335 | 370 | 8.5% | 3,965 | 8.19% | 2,116 |
+| 9 | 3.02% | 27,731 | 21.30% | 5,907 | 24.7% | 4,448 | 378 | 8.5% | 4,070 | 8.20% | 2,007 |
+| 10 | 3.00% | 28,563 | 21.30% | 6,084 | 25.0% | 4,563 | 389 | 8.5% | 4,173 | 8.21% | 1,902 |
+| Terminal year | 3.00% | 29,420 | 21.30% | 6,266 | 25.0% | 4,700 | 705 | 15.0% | 3,995 | 8.21% | |
 
 Year 1 is the twelve months to 2027-09-30, because the base is the twelve months to 2026-09-30; year 10 ends 2036-09-30. Ten-year reinvestment 3,480, 8.6% of after-tax operating income of 40,247. Revenue grows 2.98% a year over the ten years. Base-year invested capital in the workbook: book equity 640 + debt 8,282 − cash 1,612 = 7,310; base-year return 4,080 × (1 − 23.5%) ÷ 7,310 = 42.70%. Invested capital at the end of year 10: 10,790; return on it in year 10, 43.87%.
 
-Share of the value of operating assets that is terminal value: 58.1%; in the all-defaults case 51.1%. In the model's three-year cross-check (`model-output.md` section 6): 47,773.7 over 55,915.3 is 85.4%.
+Share of the value of operating assets that is terminal value: 59.3%; in the all-defaults case 51.2%. In the model's three-year cross-check (`model-output.md` section 6): 49,665.9 over 57,834.4 is 85.9%.
 
 ## 5. What moves the value (lessons 32 to 34)
 
-All rows are the replication with one input changed from the base case ($61.83). None was read from the workbook.
+All rows are the replication with one input changed from the base case ($64.61). None was read from the workbook.
 
-Value per share by stable return on capital (down) and growth in perpetuity (across), stable cost of capital 8.43%:
+Value per share by stable return on capital (down) and growth in perpetuity (across), stable cost of capital 8.21%:
 
 | Stable return on capital | 2.00% | 2.50% | 3.00% | 3.50% | 4.00% | 4.82% |
 |---|---|---|---|---|---|---|
-| 8.43% (equal to the cost of capital) | $50.79 | $51.31 | $51.84 | $52.37 | $52.91 | $53.82 |
-| 10.00% | $52.26 | $53.34 | $54.55 | $55.93 | $57.52 | $60.86 |
-| 15.00% | $54.89 | $56.97 | $59.41 | $62.29 | $65.78 | $73.45 |
-| 20.00% | $56.20 | $58.79 | $61.83 | $65.47 | $69.90 | $79.74 |
-| 25.00% | $56.99 | $59.88 | $63.29 | $67.38 | $72.38 | $83.52 |
-| 34.56% | $57.86 | $61.09 | $64.90 | $69.49 | $75.11 | $87.70 |
+| 8.21% (equal to the cost of capital) | $52.41 | $52.96 | $53.51 | $54.07 | $54.64 | $55.60 |
+| 10.00% | $54.22 | $55.47 | $56.88 | $58.51 | $60.42 | $64.52 |
+| 15.00% | $56.99 | $59.31 | $62.03 | $65.29 | $69.26 | $78.17 |
+| 20.00% | $58.38 | $61.23 | $64.61 | $68.68 | $73.68 | $84.99 |
+| 25.00% | $59.21 | $62.38 | $66.15 | $70.71 | $76.33 | $89.09 |
+| 34.56% | $60.13 | $63.66 | $67.86 | $72.96 | $79.26 | $93.62 |
 
 | One change from the base case | Value per share | Change | Price as % of value |
 |---|---|---|---|
-| Margins as consensus publishes them: 21.2% rising to 22% | $64.27 | +2.44 | 153.6% |
-| Margins held at 20.5% | $59.37 | -2.46 | 166.3% |
-| Margins rising to 24.0%, the 2017 level before write-downs | $70.15 | +8.32 | 140.7% |
-| Revenue growth one point higher in years 1 to 5 (3.25%, then 4.1%) | $65.44 | +3.61 | 150.8% |
-| Revenue growth one point lower in years 1 to 5 (1.25%, then 2.1%) | $58.41 | -3.42 | 169.0% |
-| Sales to capital 1.79, the sheet's global default | $61.19 | -0.65 | 161.3% |
-| Effective tax rate 25% from year 1 | $61.36 | -0.48 | 160.9% |
-| Trailing margin 19.17% (4,080 over 21,285) held for ten years | $54.73 | -7.10 | 180.4% |
-| Stable cost of capital 8.34%, today's rate | $62.65 | +0.81 | 157.6% |
-| Debt at fair value: 6,988 at 2026-09-30 plus leases 566 | $62.75 | +0.91 | 157.3% |
-| Pension and retiree-benefit shortfall of 1,283 subtracted in full | $60.23 | -1.61 | 163.9% |
-| Pension shortfall subtracted after tax at 25% (962) | $60.63 | -1.21 | 162.8% |
-| Options and units at the ledger's figure, 543.6, on 794.9 shares | $61.94 | +0.10 | 159.4% |
-| Options ignored, diluted shares 811.1 | $61.37 | -0.47 | 160.8% |
-| Cash at a 10% discount | $61.63 | -0.20 | 160.2% |
-| Minority interests at an estimated value of 2,117 in place of book value of 352 | $59.62 | -2.21 | 165.6% |
+| Margins as consensus publishes them: 21.2% rising to 22% | $67.14 | +2.53 | 147.0% |
+| Margins held at 20.5% | $62.04 | -2.57 | 159.1% |
+| Margins rising to 24.0%, the 2017 level before write-downs | $73.28 | +8.67 | 134.7% |
+| Revenue growth one point higher in years 1 to 5 (3.25%, then 4.1%) | $68.40 | +3.79 | 144.3% |
+| Revenue growth one point lower in years 1 to 5 (1.25%, then 2.1%) | $61.01 | -3.60 | 161.8% |
+| Sales to capital 1.79, the sheet's global default | $63.95 | -0.65 | 154.3% |
+| Effective tax rate 25% from year 1 | $64.13 | -0.48 | 153.9% |
+| Trailing margin 19.17% (4,080 over 21,285) held for ten years | $57.22 | -7.38 | 172.5% |
+| Stable cost of capital 8.16%, today's rate | $65.10 | +0.49 | 151.6% |
+| Debt at fair value: 6,988 at 2026-09-30 plus leases 566 | $65.52 | +0.91 | 150.7% |
+| Pension and retiree-benefit shortfall of 1,283 subtracted in full | $63.00 | -1.61 | 156.7% |
+| Pension shortfall subtracted after tax at 25% (962) | $63.40 | -1.21 | 155.7% |
+| Options and units at the ledger's figure, 543.6, on 794.9 shares | $64.72 | +0.11 | 152.5% |
+| Options ignored, diluted shares 811.1 | $64.10 | -0.51 | 154.0% |
+| Cash at a 10% discount | $64.41 | -0.20 | 153.3% |
+| Minority interests at an estimated value of 2,210 in place of book value of 352 | $62.28 | -2.33 | 158.5% |
 
-Minority interests. Outside shareholders of partly owned subsidiaries earned 155, 160 and 129 in 2023 to 2025 (`NetIncomeLossAttributableToNoncontrollingInterest`), on a book value of 311 at the end of 2025: 41% of book in 2025. Their share of 2025 earnings, with the after-tax write-down added back to Colgate's part: 129 over 3,055 is 4.22%. That share of the base-case value of equity before minority interests (50,129) is 2,117, against the 352 of book value the workbook subtracts: 1,765 more, $2.21 a share. An estimate: it assumes the subsidiaries are worth the same multiple of earnings as the whole company.
+Minority interests. Outside shareholders of partly owned subsidiaries earned 155, 160 and 129 in 2023 to 2025 (`NetIncomeLossAttributableToNoncontrollingInterest`), on a book value of 311 at the end of 2025: 41% of book in 2025. Their share of 2025 earnings, with the after-tax write-down added back to Colgate's part: 129 over 3,055 is 4.22%. That share of the base-case value of equity before minority interests (52,342) is 2,210, against the 352 of book value the workbook subtracts: 1,858 more, $2.33 a share. An estimate: it assumes the subsidiaries are worth the same multiple of earnings as the whole company.
 
-What the $98.71 price requires, changing one input at a time and holding the rest of the base case: a target operating margin of 33.3% from year 5 on (against 21.3%); or growth in perpetuity of 5.78% (against 3%, and above the 4.82% riskfree rate); or revenue growth of 13.4% a year in years 2 to 5 (against 3.1%); or a cost of capital of 6.53% in every year including the stable period (against 8.34% and 8.43%). With the published consensus margins and growth in perpetuity at 4.82% together the value is $82.79.
+What the $98.71 price requires, changing one input at a time and holding the rest of the base case: a target operating margin of 31.9% from year 5 on (against 21.3%); or growth in perpetuity of 5.47% (against 3%, and above the 4.82% riskfree rate); or revenue growth of 12.3% a year in years 2 to 5 (against 3.1%); or a cost of capital of 6.53% in every year including the stable period (against 8.16% and 8.21%). With the published consensus margins and growth in perpetuity at 4.82% together the value is $88.22.
 
-Financing lever in the replication. The cost of capital for years 1 to 5 is lowered to the model's rate at each debt ratio (`facts.cost-of-capital-grid`); debt, cash and shares are left as they are.
+Financing lever in the replication. The cost of capital for years 1 to 5 is lowered to the model's rate at each debt ratio (`model-output.md` section 3 schedule); debt, cash and shares are left as they are.
 
-| Case | Cost of capital, years 1–5 | Stable cost of capital | Value per share | Gain over $61.83 |
+| Case | Cost of capital, years 1–5 | Stable cost of capital | Value per share | Gain over $64.61 |
 |---|---|---|---|---|
-| 20% debt, stable rate unchanged | 8.22% | 8.43% | $62.31 | $0.47 (0.8%) |
-| 30% debt, stable rate unchanged | 8.14% | 8.43% | $62.62 | $0.79 (1.3%) |
-| 20% debt, stable rate lowered by the same 0.12 points | 8.22% | 8.31% | $63.41 | $1.57 (2.5%) |
-| 30% debt, stable rate lowered by the same 0.20 points | 8.14% | 8.23% | $64.50 | $2.66 (4.3%) |
+| 20% debt, stable rate unchanged | 8.04% | 8.21% | $65.10 | $0.49 (0.8%) |
+| 30% debt, stable rate unchanged | 7.96% | 8.21% | $65.43 | $0.82 (1.3%) |
+| 20% debt, stable rate lowered by the same 0.12 points | 8.04% | 8.09% | $66.31 | $1.70 (2.6%) |
+| 30% debt, stable rate lowered by the same 0.20 points | 7.96% | 8.01% | $67.49 | $2.89 (4.5%) |
 
-Other measures of the same lever: `capstru.xlsx` $7.30 on the $98.71 price (7.40%); model section 3 $3.86 at 30% and $2.26 at 20%; model section 6 $2.76 on $60.85 (4.5%); model section 9 $4.52.
+Other measures of the same lever: `capstru.xlsx` $7.12 on the $98.71 price (7.21%); model section 3 $3.95 at 30%, and $2.22 at 20% on the same function's one-point grid (`modules-2-4-cross-checks-output.md` section 6); model section 6 $2.93 on $64.15 (4.6%); model section 9 $4.50.
 
 ## 6. Borrowing to buy back shares when the price is above the value (lessons 33, 34 and 36)
 
-Lesson 22's path borrows 9,226 over five years and buys shares with it. A buyback at price P of shares worth V hands the sellers P for something worth V. The difference is paid by the holders who stay. Overpayment = amount spent × (1 − V ÷ P). Priced as if all bought at $98.71.
+Lesson 22's path borrows 9,650 (20% of the firm value of 86,021 less today's debt of 7,554) over five years and buys shares with it. A buyback at price P of shares worth V hands the sellers P for something worth V. The difference is paid by the holders who stay. Overpayment = amount spent × (1 − V ÷ P). Priced as if all bought at $98.71.
 
 | Value per share assumed | Shares bought (millions) | Value of the shares bought | Overpayment | Per share still outstanding | Gain from 20% debt, model |
 |---|---|---|---|---|---|
-| Base case $61.83 | 93.5 | 5,779 | 3,447 | $4.91 | $2.26 |
-| All sheet defaults $50.90 | 93.5 | 4,757 | 4,469 | $6.37 | $2.26 |
-| Growth in perpetuity at 4.82%, $79.74 | 93.5 | 7,453 | 1,773 | $2.53 | $2.26 |
-| Price equals value, $98.71 | 93.5 | 9,226 | 0 | $0.00 | $2.26 |
+| Base case $64.61 | 97.8 | 6,316 | 3,334 | $4.78 | $2.22 |
+| All sheet defaults $51.48 | 97.8 | 5,032 | 4,618 | $6.62 | $2.22 |
+| Growth in perpetuity at 4.82%, $84.99 | 97.8 | 8,309 | 1,341 | $1.92 | $2.22 |
+| Price equals value, $98.71 | 97.8 | 9,650 | 0 | $0.00 | $2.22 |
 
-The same 9,226 paid as dividends is 1,845 a year for five years, $2.32 a share a year on 794.9 million shares, on top of the 2.08 now paid; every holder receives it in proportion and nothing passes between holders. The 2025 buyback of 1,210 at the base-case value: overpayment 452.
+The same 9,650 paid as dividends is 1,930 a year for five years, $2.43 a share a year on 794.9 million shares, on top of the 2.12 now paid (four quarterly dividends of 0.53, the rate since the second quarter of 2026); every holder receives it in proportion and nothing passes between holders. The 2025 buyback of 1,210 at the base-case value: overpayment 418.
 
 ## 7. Pricing against similar companies (lesson 35)
 
@@ -200,7 +200,7 @@ Kimberly-Clark's NTM revenue (31,507) is 90% above its LTM revenue (16,566). Org
 
 Colgate's rank among the eleven, highest first: EV ÷ revenue 4; EV ÷ EBITDA 3; EV ÷ EBIT 5; operating margin 3. Capital IQ's own multiples page (`sources/capital-iq/multiples.tsv`) shows Colgate at 3.99 times revenue, 16.24 times EBITDA, 19.22 times EBIT, 38.55 times LTM earnings, 24.71 times NTM earnings and 272.45 times book value on 2026-11-20. Its EBITDA and EBIT multiples are a little below the 16.85 and 19.31 computed here from the comparison page; the cause was not traced, and the comparison page is used throughout so that all eleven companies are on one definition.
 
-Ledger basis (`model-output.md` section 7, 2025 figures, debt with leases): 4.18 times revenue, 17.54 times EBITDA, 36.80 times earnings, 1,453 times book value. Price over 2025 earnings with the after-tax write-down added back: 26.8. Book value per share: 54 over 794.9 is $0.07.
+Ledger basis (`model-output.md` section 7, 2025 figures, debt with leases): 4.14 times revenue, 17.39 times EBITDA, 36.80 times earnings, 1,453 times book value. Price over 2025 earnings with the after-tax write-down added back: 26.8. Book value per share: 54 over 794.9 is $0.07.
 
 Price implied for Colgate by the peer medians. Equity = multiple × Colgate's figure − net debt 6,104 − minority interest 352, over 794.9 million shares; earnings multiples apply to earnings per share (LTM 2.56, NTM 3.99).
 
@@ -229,27 +229,27 @@ With six to ten companies these regressions are rough guides, not estimates: one
 
 Sector averages, Professor Damodaran, US Household Products (93 firms), January 2024, two years before the analysis date (`03-corporate-finance/03-2-course-content/04-dividends-and-valuation/lesson-35/spreadsheet-vebitda24.md`, `spreadsheet-pedata24.md`, `spreadsheet-pbvdata24.md`): EV ÷ EBITDA 15.95 and EV ÷ EBIT 20.01 (firms with positive EBITDA); trailing price ÷ earnings 34.47; forward 31.41; aggregate market value over net income 25.16; price to book 7.33. Context only: these are averages across 93 companies of every size.
 
-Range of implied prices from EV ÷ EBITDA, EV ÷ EBIT and price ÷ NTM earnings, both peer groups: $64.25 to $93.75. Midpoint $79.00. Intrinsic values for comparison: $61.83 base case, $50.90 all defaults, $79.74 with growth at 4.82%. Analysts' mean target price 101.70 (range 88 to 112).
+Range of implied prices from EV ÷ EBITDA, EV ÷ EBIT and price ÷ NTM earnings, both peer groups: $64.25 to $93.75. Midpoint $79.00. Intrinsic values for comparison: $64.61 base case, $51.48 all defaults, $84.99 with growth at 4.82%. Analysts' mean target price 101.70 (range 88 to 112).
 
 ## 8. Arithmetic quoted in the lessons and the walkthrough
 
 | Item | Value |
 |---|---|
-| Price less base-case value | $36.88 |
-| Base-case value as a share of the price | 62.6% |
-| Growth-at-4.82% case less base case | $17.91 |
-| Base case less all-defaults case | $10.93 |
-| Widest pair in the two-by-two of stable return and growth: 79.74 less 51.84 | $27.90 |
-| Value across the beta range: 63.82 less 60.56 | $3.26, 5.3% of the base case |
+| Price less base-case value | $34.10 |
+| Base-case value as a share of the price | 65.5% |
+| Growth-at-4.82% case less base case | $20.39 |
+| Base case less all-defaults case | $13.13 |
+| Widest pair in the two-by-two of stable return and growth: 84.99 less 53.51 | $31.48 |
+| Value across the beta range: 66.48 less 63.23 | $3.25, 5.0% of the base case |
 | FCFE over market value of equity (2,712 over 78,467) | 3.46% |
-| Cash of 1,612 over value of operating assets | 2.8% |
+| Cash of 1,612 over value of operating assets | 2.7% |
 | Options and units (12.619 + 2.988 million) over 794.9 million shares | 1.96% |
 | Cross holdings of 82 per share | $0.10 |
-| Market enterprise value in capstru.xlsx (85,154) over base-case value of operating assets | 1.50 |
+| Market enterprise value in capstru.xlsx (84,407) over base-case value of operating assets | 1.43 |
 | Operating margin before write-downs, 2016 (3,955 over 15,195) | 26.0% |
 | Trailing operating margin (4,080 over 21,285) | 19.17% |
 | Price over the pricing of $89.23 | 10.6% above |
-| Base case with debt at fair value, pension after tax and minority interests at the estimate | $59.33 |
-| Return on invested capital over cost of capital (34.56% over 8.34%) | 4.1 times |
+| Base case with debt at fair value, pension after tax and minority interests at the estimate | $61.99 |
+| Return on invested capital over cost of capital (34.56% over 8.16%) | 4.2 times |
 | Procter & Gamble's market value over Colgate's | 5.0 times |
 | Net debt plus minority interest subtracted in the pricing (6,104 + 352) | 6,456 |

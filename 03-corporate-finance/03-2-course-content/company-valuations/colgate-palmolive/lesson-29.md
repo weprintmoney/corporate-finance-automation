@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Lesson 29: First Steps"
 status: active
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-11-27
 ---
 
 # Colgate-Palmolive (CL) — Lesson 29: First Steps
@@ -17,7 +17,7 @@ Lessons 29 to 35 value Colgate. The valuation itself runs in the professor's `fc
     - Question for Colgate-Palmolive: Given how Colgate-Palmolive's debt ratio has moved over the years in the ledger, should it be valued as a firm (cash flows before debt payments) or as equity (cash flows after them)? What four inputs will the DCF need, and which is the hardest to estimate here?
     - Sources needed: Debt ratio by year; the debt recommendation; book equity; the valuation inputs.
     - Where to find: ledger `facts.debt-ratio-history`, `company.equity_book`, `facts.ginzu-inputs`, `facts.ginzu-sensitivities`; lessons 19 and 22.
-    - Answer: As a firm. The quote's test does not force that choice here: Colgate's debt ratio has been steady, between 9.83% and 12.40% at each year end from 2020 to 2025 with no trend (`facts.debt-ratio-history`), and 9.34% today. A company with debt that steady could be valued through its equity cash flows. Three things still point to valuing the whole firm.
+    - Answer: As a firm. The quote's test does not force that choice here: Colgate's debt ratio has been steady, between 9.83% and 12.40% at each year end from 2020 to 2025 with no trend (`facts.debt-ratio-history`). Those figures use debt at carrying value; on that basis the ratio is 9.5% today, and 8.78% with debt at fair value, the ledger's measure (`facts.debt-ratio-carrying-value-today`). A company with debt that steady could be valued through its equity cash flows. Three things still point to valuing the whole firm.
         - We recommend a change in the debt ratio, to 20% (lesson 19). An equity valuation would need a forecast of borrowing and repayment year by year; a firm valuation only needs a different cost of capital.
         - Book equity is $54M (`company.equity_book`), so every equity measure built on it, return on equity above all, is unusable (lesson 14). The firm measures work.
         - The professor's valuation workbook values the firm, and the project asks for it.
@@ -28,10 +28,10 @@ Lessons 29 to 35 value Colgate. The valuation itself runs in the professor's `fc
         |---|---|---|
         | Cash flow from what the company already owns | Operating income of $4,080M over the last twelve months, after tax, less reinvestment | Moderate: the one judgment is which charges to keep in (lesson 30) |
         | Growth | 2.25% next year, 3.1% a year after | Easy: history, analysts and management agree within a point (lesson 31) |
-        | Discount rate | 8.34% | Moderate: the beta range moves value by about $3 (lesson 30) |
+        | Discount rate | 8.16% | Moderate: the beta range moves value by about $3 (lesson 30) |
         | When the company is mature, and what it earns after that | Mature now; the question is the return on new investment and the growth rate, forever | Hardest (lesson 32) |
 
-      The hardest input is the last one. Colgate earns 34.56% on its capital today against a cost of 8.34% (model-output.md §8). How much of that advantage survives on new investments made ten and twenty years from now cannot be observed. The answer moves value from $51.84 a share (no advantage on new investment) to $64.90 (today's advantage kept), with growth held at 3% (`facts.ginzu-sensitivities`). Add the choice of the growth rate itself and the range widens to $50.90 to $79.74 (`facts.ginzu-base-case-detail`).
+      The hardest input is the last one. Colgate earns 34.56% on its capital today against a cost of 8.16% (model-output.md §8). How much of that advantage survives on new investments made ten and twenty years from now cannot be observed. The answer moves value from $53.51 a share (no advantage on new investment) to $67.86 (today's advantage kept), with growth held at 3% (`facts.ginzu-sensitivities`). Add the choice of the growth rate itself and the range widens to $51.48 to $84.99 (`facts.ginzu-base-case-detail`).
 
 ## Cumulative Project — Questions for This Lesson
 
@@ -46,7 +46,7 @@ Lessons 29 to 35 value Colgate. The valuation itself runs in the professor's `fc
   | Free cash flow to equity (FCFE) | 2,712 | 28.9 |
   | Free cash flow to the firm (FCFF) | 3,579 | 21.9 |
 
-  The reported multiple of 36.8 overstates how expensive the shares are, because 2025 net income carries a $794M after-tax write-down that took no cash. On the cleaner measures the market pays 25 to 29 times a year's earnings or equity cash flow. Put the other way, a buyer at today's price gets a cash yield of about 3.5% (3.46%, `facts.valuation-arithmetic`) from a business whose sales have grown about 3% a year. Those two numbers together are below the 8.76% an investor in Colgate's shares should require (model-output.md §1). That is the first sign, before any valuation, that the price asks a lot.
+  The reported multiple of 36.8 overstates how expensive the shares are, because 2025 net income carries a $794M after-tax write-down that took no cash. On the cleaner measures the market pays 25 to 29 times a year's earnings or equity cash flow. Put the other way, a buyer at today's price gets a cash yield of about 3.5% (3.46%, `facts.valuation-arithmetic`) from a business whose sales have grown about 3% a year. Those two numbers together are below the 8.54% an investor in Colgate's shares should require (model-output.md §1). That is the first sign, before any valuation, that the price asks a lot.
 
 - **How much has that market capitalization changed over time?**
   Little over six years, and a lot in the last eleven months (`facts.market-value-history`).
@@ -79,3 +79,5 @@ What this lesson establishes: Colgate is valued as a whole firm; the price is 25
 Confidence: high on the market value, earnings and cash flow history, all from filings and prices. The observation that the 2026 price rise outran earnings is a fact; why it happened is not in our files, and we do not guess. One piece of context from the price file: the S&P 500 fell 8.8% in the first three weeks of November 2026 while Colgate rose 3.6% (`facts.sp500-november-2026`), which is how a low-beta staple behaves in a falling market.
 
 Used later: the cash flow tables feed lesson 30; the growth history feeds lesson 31; the range of values is settled in lessons 32 to 34.
+
+2026-11-27: balance sheet moved to the 10-Q for the quarter to 2026-09-30, country risk to the July 2026 table, and the United States premium separated from the mature-market premium; numbers above updated.
