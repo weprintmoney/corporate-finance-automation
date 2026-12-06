@@ -57,9 +57,9 @@ Firm value held at $86,550.6M (market basis). Unlevered beta relevered at each d
 
 | Coverage numerator | Optimal debt ratio | WACC at optimum | Rating at optimum | WACC at current ratio (same method) | Annual savings from moving | Value of moving (perpetuity at g) | Debt above (+) or below (−) optimum |
 |---|---|---|---|---|---|---|---|
-| EBIT (chosen) | 30% | 8.14% | BBB | 8.32% | $157.5M | $3,064.4M | $-17,881.2M |
-| EBIT + acquisition amortization | 30% | 8.14% | BBB | 8.32% | $157.5M | $3,064.4M | $-17,881.2M |
-| EBITDA (standardized) | 30% | 8.09% | A- | 8.32% | $200.3M | $3,935.8M | $-17,881.2M |
+| EBIT (chosen) | 30% | 8.14% | BBB | 8.32% | $157.5M | $3,804.6M | $-17,881.2M |
+| EBIT + acquisition amortization | 30% | 8.14% | BBB | 8.32% | $157.5M | $3,804.6M | $-17,881.2M |
+| EBITDA (standardized) | 30% | 8.09% | A- | 8.32% | $200.3M | $4,898.0M | $-17,881.2M |
 
 ### Schedule under the chosen numerator (EBIT)
 
@@ -97,7 +97,7 @@ FCFE = net income + non-cash impairments − (capex − D&A) − change in worki
 
 ## 6. Discounted cash flow
 
-Cash flows derived from the ledger's forecast (revenue × margin × (1 − t) − reinvestment). Discounted at the current cost of capital 8.34%; terminal value at 8.34% with perpetual growth 3.00%.
+Cash flows derived from the ledger's forecast (revenue × margin × (1 − t) − reinvestment). Discounted at the current cost of capital 8.34%; terminal value at 8.34% with perpetual growth 4.00%.
 
 Convention: each year's cash flow arrives at year end and is discounted whole years from the start of the forecast; the bridge uses base-year-end debt, cash and options. With an analysis date early in the first forecast year this is the same convention fairness opinions use (value as of the base-year end).
 
@@ -109,47 +109,47 @@ Convention: each year's cash flow arrives at year end and is discounted whole ye
 
 | Terminal value | Amount | Method |
 |---|---|---|
-| Final-year FCFF grown at g | $64,881.1M | FCFF × (1 + g) ÷ (WACC − g) |
-| Consistent reinvestment | $60,755.9M | after-tax EBIT × (1 − g ÷ stable ROIC 20.00%) ÷ (WACC − g) ← used |
-| Terminal reinvestment rate | 15.00% | g ÷ stable ROIC |
+| Final-year FCFF grown at g | $80,596.0M | FCFF × (1 + g) ÷ (WACC − g) |
+| Consistent reinvestment | $71,032.2M | after-tax EBIT × (1 − g ÷ stable ROIC 20.00%) ÷ (WACC − g) ← used |
+| Terminal reinvestment rate | 20.00% | g ÷ stable ROIC |
 
 | Bridge | Amount |
 |---|---|
 | Present value of explicit cash flows | $8,141.7M |
-| Present value of terminal value | $47,773.7M |
-| **Enterprise value** | **$55,915.3M** |
+| Present value of terminal value | $55,854.1M |
+| **Enterprise value** | **$63,995.8M** |
 | − Debt | $8,084.0M |
 | + Cash | $1,395.0M |
 | − Minority interests | $311.0M |
-| = Equity value before option claims | $48,915.3M |
+| = Equity value before option claims | $56,995.8M |
 | − Value of options and RSUs | $543.6M |
-| **Value per share (course method: ÷ basic shares 794.9M)** | **$60.85** |
-| Value per share (shortcut: ÷ diluted shares 811.1M, options ignored) | $60.31 |
-| Value per share with the other terminal value (final-year FCFF grown at g) | $64.93 |
+| **Value per share (course method: ÷ basic shares 794.9M)** | **$71.02** |
+| Value per share (shortcut: ÷ diluted shares 811.1M, options ignored) | $70.27 |
+| Value per share with the other terminal value (final-year FCFF grown at g) | $80.48 |
 | Market or transaction price (market) | $98.71 |
-| Course-method value ÷ price | 0.62x |
+| Course-method value ÷ price | 0.72x |
 
 Sensitivity of value per share (course method) to the stable return on capital, which sets terminal reinvestment (g ÷ ROIC). A return equal to the cost of capital means growth adds no value; a higher one assumes lasting competitive advantage.
 
 | Stable ROIC | Terminal reinvestment rate | Terminal value | Value per share |
 |---|---|---|---|
-| 8.34% | 35.97% | $45,766.2M | $46.02 |
-| 10.00% | 30.00% | $50,034.3M | $50.25 |
-| 12.00% | 25.00% | $53,608.1M | $53.78 |
-| 15.00% | 20.00% | $57,182.0M | $57.32 |
-| 20.00% (ledger) | 15.00% | $60,755.9M | $60.85 |
-| 30.00% | 10.00% | $64,329.8M | $64.39 |
+| 8.34% | 47.96% | $46,205.0M | $46.46 |
+| 10.00% | 40.00% | $53,274.1M | $53.45 |
+| 12.00% | 33.33% | $59,193.5M | $59.31 |
+| 15.00% | 26.67% | $65,112.8M | $65.16 |
+| 20.00% (ledger) | 20.00% | $71,032.2M | $71.02 |
+| 30.00% | 13.33% | $76,951.5M | $76.87 |
 
-The final-year-FCFF terminal value implies a stable ROIC of 32.51% (terminal reinvestment 9.23%).
+The final-year-FCFF terminal value implies a stable ROIC of 43.34% (terminal reinvestment 9.23%).
 
-Value of control, financing lever only: at the optimal cost of capital 8.14% the enterprise value is $58,112.8M and value per share (course method) is $63.62, against $60.85 at the status quo. The other levers (operations, reinvestment, growth period) are judgment calls answered in lesson 34, not computed here.
+Value of control, financing lever only: at the optimal cost of capital 8.14% the enterprise value is $67,095.7M and value per share (course method) is $74.92, against $71.02 at the status quo. The other levers (operations, reinvestment, growth period) are judgment calls answered in lesson 34, not computed here.
 
 Three measures of the gain from moving to the optimal debt ratio. They differ in basis, not in direction:
 
 | Measure | Gain | Per basic share | Basis |
 |---|---|---|---|
-| DCF at the optimal cost of capital (this section) | $2,197.5M | $2.76 | Status quo at 8.34%, which prices today's debt at the A1/A+ agency rating's spread; optimum at 8.14% from the section 3 schedule. Discounts the forecast cash flows |
-| Annual savings capitalized (section 3) | $3,064.4M | $3.86 | Both ends on the schedule's synthetic rates (8.32% to 8.14%); savings on firm value $86,550.6M grown at g in perpetuity |
+| DCF at the optimal cost of capital (this section) | $3,099.9M | $3.90 | Status quo at 8.34%, which prices today's debt at the A1/A+ agency rating's spread; optimum at 8.14% from the section 3 schedule. Discounts the forecast cash flows |
+| Annual savings capitalized (section 3) | $3,804.6M | $4.79 | Both ends on the schedule's synthetic rates (8.32% to 8.14%); savings on firm value $86,550.6M grown at g in perpetuity |
 | Adjusted present value (section 9) | see section 9 | | Tax benefits less expected bankruptcy cost, at debt.bankruptcy_cost |
 
 ## 7. Relative valuation

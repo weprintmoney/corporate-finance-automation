@@ -1,0 +1,18 @@
+weights Hill's 22.6% LatAm 23.4% rest 53.9%
+cons: Hill's 6, LatAm 4, rest 2.5        blended 3.64%
+mid: Hill's 7, LatAm 4.5, rest 3         blended 4.26%
+high: Hill's 8, LatAm 5, rest 3          blended 4.60%
+Base (as submitted)                                          64.61  -35% vs price  TV 59%
+Yrs 2-5 3.75% (segment-built), g 3%                          66.57  -33% vs price  TV 60%
+Yrs 2-5 3.75%, g 3.5%                                        70.79  -28% vs price  TV 62%
+Yrs 2-5 3.75%, g 4.0%                                        75.99  -23% vs price  TV 65%
+Yrs 1 3%, yrs 2-5 4.25%, g 4.0%                              78.45  -21% vs price  TV 65%
+Yrs 2-5 3.75%, g 4.0%, ROIC 25%                              78.74  -20% vs price  TV 66%
+Yrs 2-5 3.75%, g 4.0%, ROIC = WACC (no excess returns)       56.22  -43% vs price  TV 54%
+real growth yr 1               2.25%: +0.09% vs 2.16% breakeven, -0.24% vs 2.49% SPF CPI
+real growth yrs 2-5 submitted  3.10%: +0.94% vs 2.16% breakeven, +0.61% vs 2.49% SPF CPI
+real growth yrs 2-5 revised    3.75%: +1.59% vs 2.16% breakeven, +1.26% vs 2.49% SPF CPI
+real growth forever submitted  3.00%: +0.84% vs 2.16% breakeven, +0.51% vs 2.49% SPF CPI
+real growth forever revised    4.00%: +1.84% vs 2.16% breakeven, +1.51% vs 2.49% SPF CPI
+buyback overpayment at submitted value 64.61: 3,351 ($M, 98.3M shares)
+buyback overpayment at revised value 75.99: 2,233 ($M, 98.3M shares)

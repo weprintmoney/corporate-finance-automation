@@ -3,7 +3,7 @@ title: "Colgate-Palmolive (CL) — Valuation Run"
 status: draft
 owner: weprintmoney
 created: 2026-11-21
-last_updated: 2026-11-21
+last_updated: 2026-12-05
 ---
 
 # Colgate-Palmolive (CL)
@@ -19,6 +19,8 @@ A `/value-company` run for the course final project. Colgate-Palmolive is a US-l
 | Currency | USD |
 
 ## Where the run stands
+
+**Resume here (2026-12-05):** the report was submitted at $64.61 (`submitted/final-report-submitted.pdf`, newer than `final-report.md`). The professor's feedback on growth and inflation, the decision to raise growth (value $75.99) and the remaining edits are in [`submitted/README.md`](submitted/README.md).
 
 Done: sources compiled; ledger filled and validated; model run; lessons 1–36 and walkthrough steps 1–36 written, with the walkthrough summary and glossary; the professor's `capstru.xlsx`, `dividends.xlsx` and `fcffsimpleginzu.xlsx` filled in Google Sheets (`professor-spreadsheet/results.md`); debt design numbers from `macrodur.xlsx` (`professor-spreadsheet/macro-sensitivity-output.md`); valuation history, sensitivities and peer pricing in `valuation-cross-checks-output.md`. Not started: the valuation report and the review pass.
 
@@ -36,7 +38,7 @@ The report's valuation runs in the professor's `fcffsimpleginzu.xlsx`. Section 6
 | Beta for Hill's | Food Processing, 0.47 | No pet food industry in the dataset |
 | Beta | Industry average, 0.73 levered: the course's method and an average over 188 companies. Confidence is low; the honest range is 0.41 to 0.80 | Median of six large household peers, about 0.41: cost of capital 6.77%, value $68.32 if it fades to the mature rate and about $91.88 if it lasts forever |
 | Stable return on capital | 20% | The spreadsheet default: return equals cost of capital |
-| Growth in perpetuity | 3%: consensus revenue growth is 2.3% to 3.5% and sales grew 3.3% a year from 2016 to 2025 | The spreadsheet default, the 4.82% riskfree rate |
+| Growth in perpetuity | 4% (revised 2026-12-05 from 3%): about 1.5 to 1.8 points of real growth over 2.16% to 2.49% expected inflation, carried by Hill's; see `submitted/README.md` | 3% as submitted (about 0.5 to 0.8 points of real growth); the spreadsheet default, the 4.82% riskfree rate |
 | Forecast margins | 20.5% rising to 21.3%: consensus less about 0.7 points for restructuring and similar charges, which consensus leaves out and operating income here keeps in | Consensus as published, 21.2% rising to 22% |
 | Sales to capital | 2.2: Colgate's own ratio and the US household products average | The spreadsheet's global default, 1.79 |
 | Valuation headline | Base case with both stable-period overrides, quoted beside the all-defaults result | All sheet defaults only |
@@ -75,9 +77,12 @@ The report's valuation runs in the professor's `fcffsimpleginzu.xlsx`. Section 6
 | `professor-spreadsheet/originals/` | The professor's spreadsheets as downloaded 2026-11-21: `fcffsimpleginzu.xlsx`, `macrodur.xls`, `apv.xls`, `divfund.xls` |
 | `final-report.md` | The report for submission: verdict, nine sections, judgment-call tables |
 | `final-report.docx` | The Word version, built from `final-report.md` by `report-exhibits/build-report-docx.js` |
+| `submitted/` | The report as submitted ($64.61), its assumption register and replication scripts, the professor's feedback and the revised growth cases |
 | `report-exhibits/` | The four charts and the script that draws them |
 | `peer-payout-check.py`, `peer-payout-check-output.md` | Five-year dividends and buybacks against net income for Colgate and six household peers |
 
 ## Corrections log
 
-None yet.
+| Date | Change | Why |
+|---|---|---|
+| 2026-12-05 | Growth in perpetuity 3% → 4%; years 2–5 growth 3.1% → 3.75% in the revised case | Professor's feedback: 2.5–3% growth is close to inflation, so the company barely grows in real terms |
