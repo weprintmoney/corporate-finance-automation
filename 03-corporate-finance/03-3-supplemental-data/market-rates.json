@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-01",
-  "fetched": "2026-12-15",
+  "fetched": "2026-12-21",
   "source_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPDec26.xlsx",
   "note": "damodaran_monthly values are as of the start of the month and pair with each other: dollar_riskfree_rate with implied_erp_over_dollar_riskfree, or treasury_10y with implied_erp_over_treasury; never mix. Pre-tax cost of debt = treasury_10y + the company's default spread, because rating spreads are measured over Treasuries. fred_latest is the most recent daily close, for checking how far rates moved since.",
   "damodaran_monthly": {
@@ -13,19 +13,16 @@
   },
   "fred_latest": {
     "treasury_10y": {
-      "value": 0.048799999999999996,
-      "date": "2026-12-11",
-      "source_url": "https://fred.stlouisfed.org/series/DGS10"
+      "value": null,
+      "error": "HTTP Error 403: Forbidden"
     },
     "sofr": {
-      "value": 0.041299999999999996,
-      "date": "2026-12-11",
-      "source_url": "https://fred.stlouisfed.org/series/SOFR"
+      "value": null,
+      "error": "HTTP Error 403: Forbidden"
     },
     "fed_funds_effective": {
-      "value": 0.0414,
-      "date": "2026-12-11",
-      "source_url": "https://fred.stlouisfed.org/series/DFF"
+      "value": null,
+      "error": "HTTP Error 403: Forbidden"
     }
   }
 }
