@@ -175,7 +175,7 @@ Three measures of the gain from moving to the optimal debt ratio. They differ in
 
 | Measure | Gain | Per basic share | Basis |
 |---|---|---|---|
-| DCF at the optimal cost of capital (this section) | $1,477.2M | $0.34 | Status quo at 7.78%, which prices today's debt at its observed rate; optimum at 7.69% from the section 3 schedule. Discounts the forecast cash flows |
+| DCF at the optimal cost of capital (this section) | $1,477.2M | $0.34 | Status quo at 7.78%, which prices today's debt at the A1/A+ agency rating's spread; optimum at 7.69% from the section 3 schedule. Discounts the forecast cash flows |
 | Annual savings capitalized (section 3) | $8,007.4M | $1.86 | Both ends on the schedule's synthetic rates (7.78% to 7.69%); savings on firm value $393,106.7M grown at g in perpetuity |
 | Adjusted present value (section 9) | see section 9 | | Tax benefits less expected bankruptcy cost, at debt.bankruptcy_cost |
 
