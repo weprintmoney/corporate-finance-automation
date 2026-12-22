@@ -1,0 +1,24 @@
+base 64.61 (workbook 64.61); TV share 59%
+check wacc(0.73) 0.0817
+Growth forever = riskfree 4.82% (sheet default)                            84.99  +20.39  gap closed   60%
+Stable cost of capital 7.03% (industry avg)                                79.52  +14.91  gap closed   44%
+Growth forever 4.0%                                                        73.68   +9.07  gap closed   27%
+Margin to 24% (2017 level)                                                 73.28   +8.67  gap closed   25%
+Beta: peer median 0.41 (yrs 1-5 only)                                      70.98   +6.37  gap closed   19%
+Damodaran household-products industry cost of capital 7.03% (yrs 1-5)      69.42   +4.81  gap closed   14%
+ERP: US-only 3.61% (no EM country risk) yrs 1-5                            68.77   +4.16  gap closed   12%
+Growth forever 3.5%                                                        68.68   +4.07  gap closed   12%
+Stable ROIC 34.56% (today's, no fade)                                      67.86   +3.26  gap closed   10%
+Growth yrs 2-5 +1pt (4.1%)                                                 67.65   +3.04  gap closed    9%
+Margins = consensus as published (21.2% -> 22.0%)                          67.14   +2.53  gap closed    7%
+Beta: regression + 2 SE, 0.63                                              66.50   +1.89  gap closed    6%
+Tax stays 23.5% forever                                                    65.65   +1.04  gap closed    3%
+Stable cost of capital = current 8.16% (not 8.21%)                         65.10   +0.49  gap closed    1%
+A. Analyst-consensus stack: consensus margins, stable WACC 8.16%, tax 23.5% forever, g 3.5%   73.13  -26% vs price
+B. A + US-weighted-industry WACC 7.03% all years                                             98.72  +0% vs price
+C. B + g 4%                                                                                 110.01  +11% vs price
+D. Keep our WACC; consensus margins, tax 23.5%, g 4%, ROIC 25%                               80.58  -18% vs price
+implied flat cost of capital: 6.53%
+implied flat WACC at g=3.0% with consensus margins: 6.65%
+implied flat WACC at g=3.5% with consensus margins: 6.97%
+implied flat WACC at g=4.0% with consensus margins: 7.30%
